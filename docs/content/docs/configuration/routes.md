@@ -16,6 +16,7 @@ Routes are clickable navigation items that send you to another view or run an ac
 | `image_selected`    | string \| [JSTemplate](../advanced/js-templates.md)                     | -           | Image to be displayed when `url` matches the current browser URL                                                                                           |
 | `badge`             | [Badge](#badge-options)                                                  | -           | Badge configuration                                                                                                                                        |
 | `label`             | string \| [JSTemplate](../advanced/js-templates.md)                     | -           | Label to be displayed under the given route if `show_labels` is true                                                                                       |
+| `detached`          | boolean \| `start` \| `end`                                           | `false`     | Take the route out of the bar and show it as a round glass button next to it, without a label: `end` (or `true`) after the bar, `start` before it. For routes that are not destinations, such as one that opens a popup or goes back. Ignored when the bar is docked |
 | `selected`          | boolean \| [JSTemplate](../advanced/js-templates.md)                    | -           | Controls whether to display this route as selected or not. If not defined, the selected status will be computed as `route.url == window.location.pathname` |
 | `selected_color`    | string \| [JSTemplate](../advanced/js-templates.md)                     | -           | Custom color for the icon and label when the route is selected                                                                                             |
 | `tap_action`        | [CustomAction](../advanced/custom-actions.md)                          | -           | Custom tap action configuration.                                                                                                                           |
@@ -41,8 +42,8 @@ Routes are clickable navigation items that send you to another view or run an ac
 A badge displays a small status indicator, count, text value, or icon over a navbar item. The badge remains hidden unless `show` is `true` or resolves to `true`.
 
 <figure markdown="span">
-    ![Navbar with dot, count, and icon badges](../../img/configuration/navbar-card_badges.png#only-light){ width="456" }
-    ![Navbar with dot, count, and icon badges](../../img/configuration/navbar-card_badges_dark.png#only-dark){ width="456" }
+    ![Navbar with dot, count, and icon badges](../../img/configuration/inavbar-card_badges.png#only-light){ width="456" }
+    ![Navbar with dot, count, and icon badges](../../img/configuration/inavbar-card_badges_dark.png#only-dark){ width="456" }
 </figure>
 
 | Name         | Type                                                   | Default   | Description                                                     |
@@ -74,8 +75,8 @@ routes:
 ```
 
 <figure markdown="span">
-    ![Navbar with an icon badge on the front door route](../../img/configuration/navbar-card_icon-badge.png#only-light){ width="536" }
-    ![Navbar with an icon badge on the front door route](../../img/configuration/navbar-card_icon-badge_dark.png#only-dark){ width="536" }
+    ![Navbar with an icon badge on the front door route](../../img/configuration/inavbar-card_icon-badge.png#only-light){ width="536" }
+    ![Navbar with an icon badge on the front door route](../../img/configuration/inavbar-card_icon-badge_dark.png#only-dark){ width="536" }
 </figure>
 
 ## Popup items { #popup-options }
@@ -83,8 +84,8 @@ routes:
 For each route, a popup menu can be configured, to display a popup when clicked. This is activated using the `open-popup` action in `tap_action`, `hold_action` or `double_tap_action`.
 
 <figure markdown="span">
-    ![Navbar with the More popup open](../../img/configuration/navbar-card_popup.png#only-light){ width="456" }
-    ![Navbar with the More popup open](../../img/configuration/navbar-card_popup_dark.png#only-dark){ width="456" }
+    ![Navbar with the More popup open](../../img/configuration/inavbar-card_popup.png#only-light){ width="456" }
+    ![Navbar with the More popup open](../../img/configuration/inavbar-card_popup_dark.png#only-dark){ width="456" }
 </figure>
 
 | Name                | Type                                          | Default     | Description                                                                                                                                              |

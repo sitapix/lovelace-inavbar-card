@@ -7,12 +7,12 @@ import {
 } from 'lit/directive.js';
 
 import type { PopupItem, Route } from '@/components/navbar';
+import type { InavbarCard } from '@/inavbar-card';
 import { executeAction } from '@/lib/action-handler';
-import type { NavbarCard } from '@/navbar-card';
 import type { ExtendedActionConfig } from '@/types';
 
 interface EventDetectionConfig {
-  context: NavbarCard;
+  context: InavbarCard;
   route?: Route;
   popupItem?: PopupItem;
   tap?: ExtendedActionConfig;

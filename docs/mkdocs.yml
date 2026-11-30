@@ -3,11 +3,11 @@
 # are used so the site can also be built with Zensical (https://zensical.org),
 # which reads this file as-is.
 
-site_name: Navbar Card
+site_name: iNavbar Card
 site_description: A customizable navigation bar card for Home Assistant
 site_url: https://joseluis9595.github.io/lovelace-navbar-card/
-repo_url: https://github.com/joseluis9595/lovelace-navbar-card
-repo_name: navbar-card
+repo_url: https://github.com/sitapix/lovelace-inavbar-card
+repo_name: inavbar-card
 edit_uri: edit/main/docs/content/
 copyright: Copyright &copy; 2024 Jose Álvarez Quiroga · MIT License
 
@@ -73,7 +73,7 @@ extra:
   generator: false
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/joseluis9595/lovelace-navbar-card
+      link: https://github.com/sitapix/lovelace-inavbar-card
     - icon: simple/homeassistant
       link: https://community.home-assistant.io/t/navbar-card-easily-navigate-through-dashboards/832917
     - icon: simple/buymeacoffee
@@ -134,7 +134,7 @@ nav:
       - Haptic: docs/configuration/haptic.md
       - Styles: docs/configuration/styles.md
   - Advanced:
-      - Navbar templates: docs/advanced/navbar-templates.md
+      - Navbar templates: docs/advanced/inavbar-templates.md
       - JavaScript templates: docs/advanced/js-templates.md
       - Custom actions: docs/advanced/custom-actions.md
       - Dashboard tweaks: docs/advanced/dashboard-tweaks.md

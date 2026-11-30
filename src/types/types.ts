@@ -5,7 +5,7 @@ declare module 'custom-card-helpers' {
   }
 }
 
-export type NavbarCardPublicState = {
+export type InavbarCardPublicState = {
   isDesktop: boolean;
 };
 

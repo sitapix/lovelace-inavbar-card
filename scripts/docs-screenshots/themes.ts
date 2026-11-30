@@ -1,5 +1,5 @@
 /**
- * Home Assistant default theme variables (the subset navbar-card uses).
+ * Home Assistant default theme variables (the subset inavbar-card uses).
  * Tweak here to change every screenshot.
  */
 export type ThemeName = 'light' | 'dark';

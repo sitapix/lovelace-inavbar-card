@@ -4,12 +4,12 @@ title: JavaScript templates
 
 # JavaScript templates
 
-JavaScript templates let you replace a configuration value with JavaScript code that dynamically determines its value. This allows you to customize how navbar-card behaves based on Home Assistant states, user context, or other conditions.
+JavaScript templates let you replace a configuration value with JavaScript code that dynamically determines its value. This allows you to customize how inavbar-card behaves based on Home Assistant states, user context, or other conditions.
 
 Look for fields marked as `JSTemplate` in the [**configuration**](../configuration/overview.md) tables to see which values support JavaScript templates.
 
 !!! info
-    Not to be confused with [navbar templates](navbar-templates.md), which allows you toreuse the same navbar configuration on all your dashboards.
+    Not to be confused with [navbar templates](inavbar-templates.md), which allows you toreuse the same navbar configuration on all your dashboards.
 
 ## Template syntax
 
@@ -50,7 +50,7 @@ Your JavaScript templates have access to these predefined variables:
 | `states` | [HA `states`](https://developers.home-assistant.io/docs/frontend/data#hassstates)   | Global state of all HA entities |
 | `user`   | [HA `user` state](https://developers.home-assistant.io/docs/frontend/data#hassuser) | Current user information        |
 | `hass`   | [HA `hass` object](https://developers.home-assistant.io/docs/frontend/data)       | Home Assistant instance         |
-| `navbar` | `{isDesktop: boolean}`                                                            | Navbar Card internal state      |
+| `navbar` | `{isDesktop: boolean}`                                                            | iNavbar Card internal state      |
 
 ### States object
 

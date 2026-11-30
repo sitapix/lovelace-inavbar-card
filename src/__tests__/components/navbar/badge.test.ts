@@ -2,11 +2,11 @@ import { fixture, html } from '@open-wc/testing';
 import type { HomeAssistant } from 'custom-card-helpers';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import '@/navbar-card';
+import '@/inavbar-card';
 
 import { type Popup, PopupItem } from '@/components/navbar';
-import type { NavbarCard } from '@/navbar-card';
-import type { NavbarCardConfig } from '@/types';
+import type { InavbarCard } from '@/inavbar-card';
+import type { InavbarCardConfig } from '@/types';
 
 type HaIconElement = HTMLElement & { icon?: string };
 
@@ -17,14 +17,14 @@ const createHass = (states: HomeAssistant['states'] = {}): HomeAssistant =>
   }) as unknown as HomeAssistant;
 
 describe('Badge', () => {
-  let element: NavbarCard;
+  let element: InavbarCard;
 
   beforeEach(async () => {
-    element = await fixture<NavbarCard>(html`<navbar-card></navbar-card>`);
+    element = await fixture<InavbarCard>(html`<inavbar-card></inavbar-card>`);
     element._hass = createHass();
   });
 
-  const setConfig = async (config: NavbarCardConfig) => {
+  const setConfig = async (config: InavbarCardConfig) => {
     element.setConfig(config);
     await element.updateComplete;
   };
@@ -215,11 +215,11 @@ describe('Badge', () => {
     });
 
     const styles = element.shadowRoot?.querySelector<HTMLStyleElement>(
-      '#navbar-card-default-styles',
+      '#inavbar-card-default-styles',
     );
 
-    expect(styles?.textContent).toContain('--navbar-badge-size: 16px');
-    expect(styles?.textContent).toContain('--navbar-badge-icon-size: 12px');
+    expect(styles?.textContent).toContain('--inavbar-badge-size: 18px');
+    expect(styles?.textContent).toContain('--inavbar-badge-icon-size: 12px');
     expect(styles?.textContent).toContain('--icon-primary-color: currentColor');
   });
 });

@@ -1,11 +1,11 @@
 ---
 title: Support the project
-description: Learn how to contribute to the project, and support the development of Navbar Card for Home Assistant
+description: Learn how to contribute to the project, and support the development of iNavbar Card for Home Assistant
 ---
 
 # Support the project
 
-If you enjoy using Navbar Card and want to support its continued development, there are several ways to help:
+If you enjoy using iNavbar Card and want to support its continued development, there are several ways to help:
 
 ## Financial support
 
@@ -35,4 +35,4 @@ Help grow the community by:
 
 ## Thank you! 🙌
 
-Your support means a lot and helps keep the project alive and growing. Whether you contribute through financial support, code contributions, or community involvement, every bit helps make Navbar Card better for everyone.
+Your support means a lot and helps keep the project alive and growing. Whether you contribute through financial support, code contributions, or community involvement, every bit helps make iNavbar Card better for everyone.

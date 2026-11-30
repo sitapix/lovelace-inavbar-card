@@ -4,12 +4,12 @@ import { styleMap } from 'lit/directives/style-map.js';
 
 import { Color } from '@/components';
 import type { BaseRoute } from '@/components/navbar';
-import type { NavbarCard } from '@/navbar-card';
+import type { InavbarCard } from '@/inavbar-card';
 import { processBadgeTemplate, processTemplate } from '@/utils';
 
 export class Badge {
   constructor(
-    private _navbarCard: NavbarCard,
+    private _inavbarCard: InavbarCard,
     private readonly _route: BaseRoute,
   ) {}
 
@@ -20,8 +20,8 @@ export class Badge {
     if (badge.show) {
       return (
         processTemplate<boolean>(
-          this._navbarCard._hass,
-          this._navbarCard,
+          this._inavbarCard._hass,
+          this._inavbarCard,
           badge.show,
         ) ?? false
       );
@@ -29,7 +29,7 @@ export class Badge {
 
     if (badge.template) {
       // ⚠️ Deprecated: prefer using `badge.show`
-      return processBadgeTemplate(this._navbarCard._hass, badge.template);
+      return processBadgeTemplate(this._inavbarCard._hass, badge.template);
     }
 
     return false;
@@ -38,8 +38,8 @@ export class Badge {
   get count(): string | number | null {
     return (
       processTemplate<string | number>(
-        this._navbarCard._hass,
-        this._navbarCard,
+        this._inavbarCard._hass,
+        this._inavbarCard,
         this._route.data.badge?.count,
       ) ?? null
     );
@@ -47,8 +47,8 @@ export class Badge {
 
   get icon(): string | null {
     const icon = processTemplate<string>(
-      this._navbarCard._hass,
-      this._navbarCard,
+      this._inavbarCard._hass,
+      this._inavbarCard,
       this._route.data.badge?.icon,
     );
 
@@ -58,18 +58,18 @@ export class Badge {
   get backgroundColor(): string {
     return (
       processTemplate<string>(
-        this._navbarCard._hass,
-        this._navbarCard,
+        this._inavbarCard._hass,
+        this._inavbarCard,
         this._route.data.badge?.color,
-      ) ?? 'red'
+      ) ?? '#ff3b30'
     );
   }
 
   get textColor(): string | null {
     return (
       processTemplate<string>(
-        this._navbarCard._hass,
-        this._navbarCard,
+        this._inavbarCard._hass,
+        this._inavbarCard,
         this._route.data.badge?.text_color,
       ) ?? null
     );
@@ -78,8 +78,8 @@ export class Badge {
   get iconColor(): string | null {
     return (
       processTemplate<string>(
-        this._navbarCard._hass,
-        this._navbarCard,
+        this._inavbarCard._hass,
+        this._inavbarCard,
         this._route.data.badge?.icon_color,
       ) ?? null
     );

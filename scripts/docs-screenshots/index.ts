@@ -1,6 +1,6 @@
 /// <reference types="bun" />
 /**
- * Renders the built card (dist/navbar-card.js) in headless Chrome and saves
+ * Renders the built card (dist/inavbar-card.js) in headless Chrome and saves
  * transparent 2x PNGs of it for the docs. Drives Chrome over the DevTools
  * protocol directly, so no extra dependencies are needed.
  *
@@ -31,7 +31,7 @@ import {
 } from './themes';
 
 const ROOT = resolve(import.meta.dir, '../..');
-const CARD_JS = join(ROOT, 'dist/navbar-card.js');
+const CARD_JS = join(ROOT, 'dist/inavbar-card.js');
 const MDI_VERSION = '7.4.47';
 const CACHE_DIR = join(import.meta.dir, '.cache');
 const ICON_CACHE = join(CACHE_DIR, `mdi-${MDI_VERSION}.json`);
@@ -87,7 +87,7 @@ async function loadPanel(file: string): Promise<Panel> {
   if (!existsSync(path)) fail(`config file not found: ${file}`);
   const config = Bun.YAML.parse(await Bun.file(path).text());
   if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    fail(`${file} is not a navbar-card configuration`);
+    fail(`${file} is not a inavbar-card configuration`);
   }
   return { config: config as Record<string, any> };
 }
@@ -279,7 +279,7 @@ function createJob(shot: Shot, themeName: ThemeName): Job {
       // inset by the padding so cards docked to an edge get even margins
       ...(shot.phone
         ? { '--safe-area-inset-bottom': '24px' }
-        : { '--navbar-edge-inset': `${PADDING}px` }),
+        : { '--inavbar-edge-inset': `${PADDING}px` }),
       ...(themeName === 'dark' && !background
         ? { '--card-background-color': DARK_STANDALONE_CARD_BACKGROUND }
         : {}),
@@ -298,7 +298,7 @@ const server = Bun.serve({
       case '/stage.html':
       case '/frame.html':
         return new Response(Bun.file(join(import.meta.dir, url.pathname)));
-      case '/navbar-card.js':
+      case '/inavbar-card.js':
         return new Response(Bun.file(CARD_JS), {
           headers: { 'content-type': 'text/javascript' },
         });
@@ -334,7 +334,7 @@ if (flags.serve) {
 
 // --- Chrome -----------------------------------------------------------------
 
-const profileDir = mkdtempSync(join(tmpdir(), 'navbar-card-shots-'));
+const profileDir = mkdtempSync(join(tmpdir(), 'inavbar-card-shots-'));
 const chrome = Bun.spawn(
   [
     chromePath,

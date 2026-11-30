@@ -6,7 +6,7 @@ title: Dashboard tweaks
 
 ## Cards hidden behind the navbar
 
-If you're using Navbar Card, you might notice it could collide with other cards on your dashboard. Navbar Card now includes an [**automatic padding feature**](../configuration/layout.md#auto-padding-options) that handles this for you, eliminating the need for manual CSS adjustments.
+If you're using iNavbar Card, you might notice it could collide with other cards on your dashboard. iNavbar Card now includes an [**automatic padding feature**](../configuration/layout.md#auto-padding-options) that handles this for you, eliminating the need for manual CSS adjustments.
 
 This feature is enabled by default, but you can customize it using the `layout.auto_padding` configuration. [More info here](../configuration/layout.md#auto-padding-options)
 
@@ -15,7 +15,7 @@ This feature is enabled by default, but you can customize it using the `layout.a
     If you prefer to handle padding manually or need more control, you can disable automatic padding and use CSS instead:
 
     ```yaml
-    type: custom:navbar-card
+    type: custom:inavbar-card
     layout:
       auto_padding:
         enabled: false # Disable automatic padding

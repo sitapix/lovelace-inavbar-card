@@ -1,6 +1,6 @@
 import { html, type TemplateResult } from 'lit';
 
-import type { DotNotationKeys, NavbarCardConfig } from '@/types';
+import type { DotNotationKeys, InavbarCardConfig } from '@/types';
 import { supportsHAComponent } from '@/utils';
 
 type OnChangeCallback<T> = (value: T | null) => void;
@@ -8,7 +8,7 @@ type OnChangeCallback<T> = (value: T | null) => void;
 export interface RenderDropdownOptions<T> {
   label: string;
   items: { label: string; value: T }[];
-  configKey: DotNotationKeys<NavbarCardConfig>;
+  configKey: DotNotationKeys<InavbarCardConfig>;
   disabled?: boolean;
   helper?: string | TemplateResult;
   helperPersistent?: boolean;

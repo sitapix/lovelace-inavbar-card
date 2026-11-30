@@ -18,7 +18,7 @@ import type { ThemeName } from './themes';
  *   the default, but it keeps the home indicator clear of the routes.
  */
 export type Panel = {
-  /** navbar-card configuration */
+  /** inavbar-card configuration */
   config: Record<string, any>;
   /** Merged into the stubbed `hass` object (states, user, ...) */
   hass?: Record<string, any>;
@@ -316,7 +316,7 @@ export const shots: Shot[] = [
   ...exampleShots,
   {
     name: 'home',
-    out: `${IMG}/home/navbar-card_home.png`,
+    out: `${IMG}/home/inavbar-card_home.png`,
     panels: [
       {
         config: {
@@ -336,8 +336,8 @@ export const shots: Shot[] = [
     themes: BOTH,
   },
   {
-    name: 'navbar-card',
-    out: `${IMG}/navbar-card.png`,
+    name: 'inavbar-card',
+    out: `${IMG}/inavbar-card.png`,
     panels: [
       {
         config: {
@@ -354,8 +354,8 @@ export const shots: Shot[] = [
     annotations: [
       {
         alignLeft: true,
-        label: '.navbar-card',
-        selector: '.navbar-card',
+        label: '.inavbar-card',
+        selector: '.inavbar-card',
         side: 'top',
       },
       { index: 1, label: '.route', selector: '.route', side: 'bottom' },
@@ -365,7 +365,7 @@ export const shots: Shot[] = [
       { index: 0, label: '.badge', selector: '.badge', side: 'top' },
     ],
     name: 'styles-anatomy',
-    out: `${IMG}/configuration/navbar-card_anatomy.png`,
+    out: `${IMG}/configuration/inavbar-card_anatomy.png`,
     panels: [
       {
         config: {
@@ -401,7 +401,7 @@ export const shots: Shot[] = [
       },
     ],
     name: 'styles-anatomy-popup',
-    out: `${IMG}/configuration/navbar-card_anatomy-popup.png`,
+    out: `${IMG}/configuration/inavbar-card_anatomy-popup.png`,
     panels: [
       {
         // A shorter navbar keeps the diagram narrow enough to match the others
@@ -442,7 +442,7 @@ export const shots: Shot[] = [
       },
     ],
     name: 'styles-anatomy-media-player',
-    out: `${IMG}/configuration/navbar-card_anatomy-media-player.png`,
+    out: `${IMG}/configuration/inavbar-card_anatomy-media-player.png`,
     panels: [
       {
         config: {
@@ -460,13 +460,13 @@ export const shots: Shot[] = [
   },
   {
     name: 'desktop',
-    out: `${IMG}/configuration/navbar-card_desktop.png`,
+    out: `${IMG}/configuration/inavbar-card_desktop.png`,
     panels: [{ config: { layout: noPadding, routes } }],
     themes: BOTH,
   },
   {
     name: 'badges',
-    out: `${IMG}/configuration/navbar-card_badges.png`,
+    out: `${IMG}/configuration/inavbar-card_badges.png`,
     panels: [
       {
         config: {
@@ -494,7 +494,7 @@ export const shots: Shot[] = [
   {
     // The "Icon badge example" from the routes docs, with the default routes
     name: 'icon-badge',
-    out: `${IMG}/configuration/navbar-card_icon-badge.png`,
+    out: `${IMG}/configuration/inavbar-card_icon-badge.png`,
     panels: [
       {
         config: {
@@ -533,7 +533,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'popup',
-    out: `${IMG}/configuration/navbar-card_popup.png`,
+    out: `${IMG}/configuration/inavbar-card_popup.png`,
     panels: [
       {
         config: {
@@ -548,7 +548,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'mobile',
-    out: `${IMG}/configuration/navbar-card_mobile.png`,
+    out: `${IMG}/configuration/inavbar-card_mobile.png`,
     panels: [
       { config: { layout: noPadding, mobile: { safe_area: true }, routes } },
     ],
@@ -558,7 +558,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'mobile-mode',
-    out: `${IMG}/configuration/navbar-card_mobile_mode.png`,
+    out: `${IMG}/configuration/inavbar-card_mobile_mode.png`,
     panels: (['docked', 'floating'] as const).map(mode => ({
       config: { layout: noPadding, mobile: { mode, safe_area: true }, routes },
     })),
@@ -568,7 +568,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'popup-labels',
-    out: `${IMG}/configuration/navbar-card_popuplabels.png`,
+    out: `${IMG}/configuration/inavbar-card_popuplabels.png`,
     panels: [popupLabels(false), popupLabels(true)],
     phone: true,
     phoneCrop: 300,
@@ -576,7 +576,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'safe-area',
-    out: `${IMG}/configuration/navbar-card_safe-area.png`,
+    out: `${IMG}/configuration/inavbar-card_safe-area.png`,
     panels: [
       { config: { layout: noPadding, mobile: { safe_area: false }, routes } },
       { config: { layout: noPadding, mobile: { safe_area: true }, routes } },
@@ -586,7 +586,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'media-player',
-    out: `${IMG}/configuration/navbar-card_media-player.png`,
+    out: `${IMG}/configuration/inavbar-card_media-player.png`,
     panels: [
       {
         config: {
@@ -607,7 +607,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'media-player-carousel',
-    out: `${IMG}/configuration/navbar-card_media-player-carousel.png`,
+    out: `${IMG}/configuration/inavbar-card_media-player-carousel.png`,
     panels: [
       {
         config: {
@@ -636,7 +636,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'desktop-popup-labels',
-    out: `${IMG}/configuration/navbar-card_desktop_popuplabels.png`,
+    out: `${IMG}/configuration/inavbar-card_desktop_popuplabels.png`,
     panels: [false, true].map(backgrounds => ({
       config: {
         desktop: {
@@ -653,7 +653,7 @@ export const shots: Shot[] = [
   {
     fullscreen: true,
     name: 'desktop-position',
-    out: `${IMG}/configuration/navbar-card_desktop_position.png`,
+    out: `${IMG}/configuration/inavbar-card_desktop_position.png`,
     panels: [
       {
         config: {
@@ -668,7 +668,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'desktop-mode',
-    out: `${IMG}/configuration/navbar-card_desktop_mode.png`,
+    out: `${IMG}/configuration/inavbar-card_desktop_mode.png`,
     panels: (['floating', 'docked'] as const).map(mode => ({
       config: { desktop: { mode }, layout: noPadding, routes },
     })),
@@ -680,7 +680,7 @@ export const shots: Shot[] = [
   {
     fullscreen: true,
     name: 'media-player-position',
-    out: `${IMG}/configuration/navbar-card_media-player-position.png`,
+    out: `${IMG}/configuration/inavbar-card_media-player-position.png`,
     panels: [
       {
         config: {
@@ -701,7 +701,7 @@ export const shots: Shot[] = [
   },
   {
     name: 'mobile-labels',
-    out: `${IMG}/configuration/navbar-card_mobile_labels.png`,
+    out: `${IMG}/configuration/inavbar-card_mobile_labels.png`,
     panels: [false, true].map(show_labels => ({
       config: {
         layout: noPadding,

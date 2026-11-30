@@ -1,7 +1,7 @@
 import type { HomeAssistant } from 'custom-card-helpers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { NavbarCardConfig } from '@/types';
+import type { InavbarCardConfig } from '@/types';
 
 import * as dom from '../../utils/dom';
 import {
@@ -15,7 +15,7 @@ import {
   saveSharedTemplate,
 } from '../../utils/shared-templates';
 
-const template = (icon: string): NavbarCardConfig => ({
+const template = (icon: string): InavbarCardConfig => ({
   routes: [{ icon, url: '/' }],
 });
 
@@ -72,7 +72,7 @@ describe('Shared templates', () => {
     });
 
     it('should load templates from the templates dashboard', async () => {
-      mockDashboard({ 'navbar-templates': { main: template('mdi:home') } });
+      mockDashboard({ 'inavbar-templates': { main: template('mdi:home') } });
       const listener = vi.fn();
       onSharedTemplatesChange(listener);
 
@@ -103,10 +103,10 @@ describe('Shared templates', () => {
     });
 
     it('should reload when the templates dashboard is updated', async () => {
-      mockDashboard({ 'navbar-templates': { main: template('mdi:home') } });
+      mockDashboard({ 'inavbar-templates': { main: template('mdi:home') } });
       await loadSharedTemplates(hass);
 
-      mockDashboard({ 'navbar-templates': { main: template('mdi:car') } });
+      mockDashboard({ 'inavbar-templates': { main: template('mdi:car') } });
       eventListener?.({ data: { url_path: 'other-dashboard' } });
       await vi.waitFor(() => expect(callWS).toHaveBeenCalledTimes(1));
 
@@ -131,7 +131,7 @@ describe('Shared templates', () => {
         }),
       ]);
       const [save] = sentMessages('lovelace/config/save');
-      expect(save.config['navbar-templates']).toEqual({
+      expect(save.config['inavbar-templates']).toEqual({
         main: template('mdi:home'),
       });
       expect(save.config.views).toHaveLength(1);
@@ -149,7 +149,7 @@ describe('Shared templates', () => {
     it('should keep the other templates and the dashboard config', async () => {
       const views = [{ title: 'Info' }];
       mockDashboard({
-        'navbar-templates': { other: template('mdi:car') },
+        'inavbar-templates': { other: template('mdi:car') },
         views,
       });
 
@@ -158,7 +158,7 @@ describe('Shared templates', () => {
       const [save] = sentMessages('lovelace/config/save');
       expect(save).toEqual({
         config: {
-          'navbar-templates': {
+          'inavbar-templates': {
             main: template('mdi:home'),
             other: template('mdi:car'),
           },
@@ -185,7 +185,7 @@ describe('Shared templates', () => {
 
     it('should delete a template', async () => {
       mockDashboard({
-        'navbar-templates': {
+        'inavbar-templates': {
           main: template('mdi:home'),
           other: template('mdi:car'),
         },
@@ -194,7 +194,7 @@ describe('Shared templates', () => {
       await saveSharedTemplate(hass, 'main', null);
 
       const [save] = sentMessages('lovelace/config/save');
-      expect(save.config['navbar-templates']).toEqual({
+      expect(save.config['inavbar-templates']).toEqual({
         other: template('mdi:car'),
       });
     });
@@ -203,7 +203,7 @@ describe('Shared templates', () => {
   describe('getAvailableTemplates', () => {
     it('should let dashboard templates override shared ones', async () => {
       mockDashboard({
-        'navbar-templates': {
+        'inavbar-templates': {
           main: template('mdi:home'),
           shared: template('mdi:share'),
         },
@@ -240,7 +240,7 @@ describe('moveDashboardTemplateToShared', () => {
     hass = { callWS } as unknown as HomeAssistant;
     vi.spyOn(dom, 'getLovelace').mockReturnValue({
       config: {
-        'navbar-templates': { main: template, other: template },
+        'inavbar-templates': { main: template, other: template },
         views: [{ title: 'Home' }],
       },
       saveConfig,
@@ -256,7 +256,7 @@ describe('moveDashboardTemplateToShared', () => {
 
     expect(getSharedTemplates()).toEqual({ main: template });
     expect(saveConfig).toHaveBeenCalledWith({
-      'navbar-templates': { other: template },
+      'inavbar-templates': { other: template },
       views: [{ title: 'Home' }],
     });
   });
@@ -264,7 +264,7 @@ describe('moveDashboardTemplateToShared', () => {
   it('refuses to replace a shared template with the same name', async () => {
     callWS.mockImplementation(async (message: { type: string }) =>
       message.type === 'lovelace/config'
-        ? { 'navbar-templates': { main: template } }
+        ? { 'inavbar-templates': { main: template } }
         : null,
     );
     await loadSharedTemplates({

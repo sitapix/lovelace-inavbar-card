@@ -26,10 +26,10 @@ If applicable, add screenshots to help explain your problem.
 **Information (please complete the following information):**
  - OS: [e.g. iOS]
  - Browser [e.g. chrome, safari]
- - Navbar-card version [e.g. v0.0.7]
+ - inavbar-card version [e.g. v0.0.7]
 - HA version [e.g. 2025.1.1]
 
-**navbar-card yaml configuration**
+**inavbar-card yaml configuration**
 ```yaml
 Your yaml configuration
 ```

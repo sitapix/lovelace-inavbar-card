@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Renders one navbar-card outside Home Assistant. Loaded by stage.html in an
+  Renders one inavbar-card outside Home Assistant. Loaded by stage.html in an
   iframe, so the iframe size acts as the device viewport.
   Query: ?job=<id>&panel=<index>
 -->
@@ -99,11 +99,11 @@
       const url = panel.path ?? panel.config.routes?.find(route => route.url)?.url;
       if (url) history.replaceState(null, '', url);
 
-      await import('/navbar-card.js');
-      await customElements.whenDefined('navbar-card');
-      const card = document.createElement('navbar-card');
+      await import('/inavbar-card.js');
+      await customElements.whenDefined('inavbar-card');
+      const card = document.createElement('inavbar-card');
       // Theme variables go on the card too, its :host defaults (e.g.
-      // --navbar-edge-inset) would win over values inherited from the page
+      // --inavbar-edge-inset) would win over values inherited from the page
       for (const el of [root, card]) {
         for (const [key, value] of Object.entries(job.theme)) {
           el.style.setProperty(key, value);
@@ -146,9 +146,9 @@
       /** Bounding box of the card plus any open popup, in viewport px. */
       window.__rect = () => {
         const shadow = card.shadowRoot;
-        if (!shadow.querySelector('.navbar-card')) return null;
+        if (!shadow.querySelector('.inavbar-card')) return null;
         const rects = [
-          ...shadow.querySelectorAll('.navbar-card, .navbar-card *, .navbar-popup *, .media-player'),
+          ...shadow.querySelectorAll('.inavbar-card, .inavbar-card *, .navbar-popup *, .media-player'),
         ]
           .map(el => el.getBoundingClientRect())
           .filter(r => r.width && r.height);

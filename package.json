@@ -1,12 +1,12 @@
 {
-  "name": "navbar-card",
+  "name": "inavbar-card",
   "version": "1.8.0",
   "author": "Jose Álvarez Quiroga <joseluisalvquiroga@gmail.com>",
-  "repository": "git@github.com:joseluis9595/lovelace-navbar-card.git",
+  "repository": "git@github.com:sitapix/lovelace-inavbar-card.git",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "tsc -b && NODE_ENV=production bun build src/navbar-card.ts --outfile=dist/navbar-card.js --target=browser",
+    "build": "tsc -b && NODE_ENV=production bun build src/inavbar-card.ts --outfile=dist/inavbar-card.js --target=browser",
     "lint": "biome check --write",
     "lint:check": "biome check",
     "format": "biome format --write src/**/*.ts",

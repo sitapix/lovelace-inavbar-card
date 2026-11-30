@@ -1,22 +1,22 @@
 ---
 title: Quickstart
-description: Get started with Navbar Card in minutes - from installation to customization
+description: Get started with iNavbar Card in minutes - from installation to customization
 ---
 
 # Quickstart
 
-This guide will help you get Navbar Card up and running in your Home Assistant dashboard in just a few minutes.
+This guide will help you get iNavbar Card up and running in your Home Assistant dashboard in just a few minutes.
 
 ## Adding the card to your dashboard
 
-Once you've [installed Navbar Card](installation.md), adding it to your dashboard is straightforward:
+Once you've [installed iNavbar Card](installation.md), adding it to your dashboard is straightforward:
 
 1. Open your dashboard in **edit mode** (click the pencil icon in the top right)
 2. Click the **"Add Card"** button (+ icon)
-3. Search for **"Navbar Card"** in the card picker
+3. Search for **"iNavbar Card"** in the card picker
 4. Select it to add to your dashboard
 
-![Adding Navbar Card to a dashboard](../../img/quickstart/navbar-card_tutorial_1-add-card.gif)
+![Adding iNavbar Card to a dashboard](../../img/quickstart/inavbar-card_tutorial_1-add-card.gif)
 
 !!! tip "Auto Configuration"
 
@@ -32,7 +32,7 @@ The menu (⋮) next to a field can include:
 
 - **Documentation**: the docs for that option.
 - **Use a JavaScript template**: compute the value with code, see [JavaScript templates](../advanced/js-templates.md#template-syntax).
-- **Reset to template value**: undo a change to a value that comes from a [navbar template](../advanced/navbar-templates.md#customize-a-single-navbar).
+- **Reset to template value**: undo a change to a value that comes from a [navbar template](../advanced/inavbar-templates.md#customize-a-single-navbar).
 
 ---
 
@@ -40,7 +40,7 @@ The menu (⋮) next to a field can include:
 
 Our community has created some excellent video tutorials to help you get started:
 
-### First steps with Navbar Card
+### First steps with iNavbar Card
 
 Learn the basics of setting up and configuring the card:
 
@@ -48,7 +48,7 @@ Learn the basics of setting up and configuring the card:
     width="560"
     height="315"
     src="https://www.youtube.com/embed/qZ3aoDeG3e8"
-    title="Getting Started with Navbar Card"
+    title="Getting Started with iNavbar Card"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
     allowfullscreen
@@ -63,7 +63,7 @@ A comprehensive guide to using the new visual editor introduced in version 1.0.0
     width="560"
     height="315"
     src="https://www.youtube.com/embed/2ZY7gu6bnxA"
-    title="Navbar Card Visual Editor Guide"
+    title="iNavbar Card Visual Editor Guide"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
     allowfullscreen

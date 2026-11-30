@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   DesktopPosition,
-  type NavbarCardConfig,
+  type InavbarCardConfig,
   WidgetPosition,
 } from '@/types/config';
 
@@ -12,9 +12,11 @@ import {
 } from '../../utils/dashboard-padding';
 
 const config = (
-  autoPadding: Partial<NonNullable<NavbarCardConfig['layout']>['auto_padding']>,
-  desktop: NavbarCardConfig['desktop'] = {},
-): NavbarCardConfig => ({
+  autoPadding: Partial<
+    NonNullable<InavbarCardConfig['layout']>['auto_padding']
+  >,
+  desktop: InavbarCardConfig['desktop'] = {},
+): InavbarCardConfig => ({
   desktop,
   layout: { auto_padding: { enabled: true, ...autoPadding } },
   routes: [],
@@ -28,7 +30,7 @@ describe('Dashboard padding', () => {
 
   const getStyle = () =>
     mockHuiRoot.shadowRoot?.querySelector<HTMLStyleElement>(
-      '#navbar-card-forced-padding-styles',
+      '#inavbar-card-forced-padding-styles',
     );
 
   beforeEach(() => {
@@ -63,7 +65,7 @@ describe('Dashboard padding', () => {
       setDashboardPadding(card, config({}), null);
 
       expect(console.warn).toHaveBeenCalledWith(
-        '[navbar-card] Could not find <hui-root>. Custom padding styles will not be applied.',
+        '[inavbar-card] Could not find <hui-root>. Custom padding styles will not be applied.',
       );
     });
 
@@ -71,7 +73,7 @@ describe('Dashboard padding', () => {
       setDashboardPadding(card, undefined, null);
 
       expect(getStyle()?.textContent).toContain('height: 100px'); // desktop
-      expect(getStyle()?.textContent).toContain('height: 80px'); // mobile
+      expect(getStyle()?.textContent).toContain('height: 100px'); // mobile
     });
 
     it('should not add styles when auto padding is disabled', () => {
@@ -102,7 +104,7 @@ describe('Dashboard padding', () => {
         'padding-left: 100px !important',
       );
       expect(getStyle()?.textContent).toContain(
-        '--navbar-view-padding-left: 100px',
+        '--inavbar-view-padding-left: 100px',
       );
     });
 
@@ -199,7 +201,7 @@ describe('Dashboard padding', () => {
       );
 
       const footerCss = sectionsView.shadowRoot?.querySelector(
-        '#navbar-card-forced-padding-styles',
+        '#inavbar-card-forced-padding-styles',
       )?.textContent;
       expect(footerCss).toMatch(
         /min-width: 768px[^}]*hui-view-footer\[sticky\] {[^}]*bottom: calc\(var\(--row-gap\) \+ 100px\)/,
@@ -212,7 +214,7 @@ describe('Dashboard padding', () => {
 
       expect(
         sectionsView.shadowRoot?.querySelector(
-          '#navbar-card-forced-padding-styles',
+          '#inavbar-card-forced-padding-styles',
         ),
       ).toBeNull();
     });

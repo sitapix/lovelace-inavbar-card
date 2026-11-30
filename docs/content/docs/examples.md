@@ -36,7 +36,7 @@ Click any example to preview it and copy its YAML configuration.
 
 [![Desktop specific styles](../img/examples/desktop-specific-styles.png#only-light){ loading=lazy }![Desktop specific styles](../img/examples/desktop-specific-styles_dark.png#only-dark){ loading=lazy }<span class="nc-card__title">Desktop specific styles</span><span class="nc-card__desc">Navigation bar with no rounded corners only in desktop mode</span>](#desktop-specific-styles){ .nc-card }
 
-[![iOS glass effect](../img/examples/ios-glassmorphism-style.png#only-light){ loading=lazy }![iOS glass effect](../img/examples/ios-glassmorphism-style_dark.png#only-dark){ loading=lazy }<span class="nc-card__title">iOS glass effect</span><span class="nc-card__desc">Navigation bar with a iOS glassmorphism style</span>](#ios-glass-effect){ .nc-card }
+[![iOS glass effect](../img/examples/ios-glassmorphism-style.png#only-light){ loading=lazy }![iOS glass effect](../img/examples/ios-glassmorphism-style_dark.png#only-dark){ loading=lazy }<span class="nc-card__title">iOS glass effect</span><span class="nc-card__desc">Clearer Liquid Glass, tuned with CSS variables</span>](#ios-glass-effect){ .nc-card }
 
 [![Neumorphic style](../img/examples/neumorphic-style.gif){ loading=lazy }<span class="nc-card__title">Neumorphic style</span><span class="nc-card__desc">Navigation bar with a neumorphic style</span>](#neumorphic-style){ .nc-card }
 
@@ -185,7 +185,7 @@ Navigation bar with no rounded corners only in desktop mode
 <div class="nc-example" id="ios-glass-effect" markdown>
 <p class="nc-example__title">iOS glass effect</p>
 
-Navigation bar with a iOS glassmorphism style
+The bar is Liquid Glass out of the box. This example makes it clearer and blurrier with CSS variables
 
 ![iOS glass effect](../img/examples/ios-glassmorphism-style.png#only-light){ loading=lazy .nc-example__image }
 ![iOS glass effect](../img/examples/ios-glassmorphism-style_dark.png#only-dark){ loading=lazy .nc-example__image }

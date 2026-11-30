@@ -1,4 +1,4 @@
-type: custom:navbar-card
+type: custom:inavbar-card
 routes:
   - url: /lovelace/home
     icon: mdi:home
@@ -16,6 +16,6 @@ routes:
     label: More
     url: /config/info
 styles: |
-  .navbar-card.desktop {
+  .inavbar-card.desktop {
     border-radius: 0px;
   }

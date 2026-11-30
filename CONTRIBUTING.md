@@ -1,4 +1,4 @@
-# Contributing to lovelace-navbar-card
+# Contributing to lovelace-inavbar-card
 
 Thank you for your interest in contributing! We use the **GitFlow** workflow, with `main` for releases and `develop` for ready-to-ship work. This document explains how to file issues, set up your environment, follow our code standards, and submit pull requests.
 
@@ -20,8 +20,8 @@ Be sure to search existing issues before opening a new one.
 1. **Fork** this repository and **clone** your fork:
 
    ```bash
-   git clone https://github.com/<your-username>/lovelace-navbar-card.git
-   cd lovelace-navbar-card
+   git clone https://github.com/<your-username>/lovelace-inavbar-card.git
+   cd lovelace-inavbar-card
    ```
 
 2. **Install dependencies**:
@@ -30,7 +30,7 @@ Be sure to search existing issues before opening a new one.
    bun install
    ```
 
-3. **Build navbar-card**:
+3. **Build inavbar-card**:
 
    ```bash
    bun run build
@@ -162,8 +162,8 @@ To release a new version:
 ## 9. Getting Help
 
 * **Home Assistant Community**:
-  [navbar-card discussion](https://community.home-assistant.io/t/navbar-card-easily-navigate-through-dashboards/)
+  [inavbar-card discussion](https://community.home-assistant.io/t/navbar-card-easily-navigate-through-dashboards/)
 
 ---
 
-Thanks for helping make **lovelace-navbar-card** better! If you have any questions, feel free to open an issue or reach out on the Home Assistant community forum.
+Thanks for helping make **lovelace-inavbar-card** better! If you have any questions, feel free to open an issue or reach out on the Home Assistant community forum.

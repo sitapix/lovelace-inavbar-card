@@ -18,14 +18,14 @@ Controls when haptic feedback is triggered. You can either use a boolean to enab
 Global configuration of haptic feedback. Will trigger haptic feedback for all actions.
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 haptic: true
 ```
 
 Granular configuration of haptic feedback. Will trigger haptic feedback for the specified actions.
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 haptic:
   url: false
   tap_action: false

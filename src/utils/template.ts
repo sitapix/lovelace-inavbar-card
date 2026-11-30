@@ -1,20 +1,20 @@
 import type { HomeAssistant } from 'custom-card-helpers';
 
-import type { NavbarCard } from '@/navbar-card';
-import type { NavbarCardPublicState } from '@/types/types';
+import type { InavbarCard } from '@/inavbar-card';
+import type { InavbarCardPublicState } from '@/types/types';
 import { generateHash } from '@/utils';
 
 export type TemplateFunction<T = unknown> = (
   states: HomeAssistant['states'],
   user: HomeAssistant['user'],
   hass: HomeAssistant,
-  navbar: NavbarCardPublicState,
+  navbar: InavbarCardPublicState,
 ) => T;
 
 const templateFunctionCache = new Map<string, TemplateFunction>();
 
 /**
- * Check if a value is a valid navbar-card template string.
+ * Check if a value is a valid inavbar-card template string.
  *
  * A valid template string:
  * - Is of type `string`
@@ -30,7 +30,7 @@ export const isTemplate = (value: unknown): value is string => {
 };
 
 /**
- * Remove navbar-card delimiters (`[[[` and `]]]`) from a template string.
+ * Remove inavbar-card delimiters (`[[[` and `]]]`) from a template string.
  *
  * @param value - The template string to clean.
  * @returns The unwrapped template content, or null if not a valid template.
@@ -43,7 +43,7 @@ export const cleanTemplate = (
 };
 
 /**
- * Wrap a string in navbar-card template delimiters if not already wrapped.
+ * Wrap a string in inavbar-card template delimiters if not already wrapped.
  *
  * @param value - The raw template code (e.g., `"states.light.kitchen.state"`).
  * @returns The string wrapped with delimiters (`[[[value]]]`).
@@ -66,13 +66,13 @@ export const wrapTemplate = (value: string): string => {
  *
  * @typeParam T - The expected return type of the evaluated template.
  * @param hass - The Home Assistant instance providing `states`, `user`, and other context.
- * @param navbar - Optional `NavbarCard` context to provide template access to properties like `isDesktop`.
+ * @param navbar - Optional `InavbarCard` context to provide template access to properties like `isDesktop`.
  * @param template - The raw value or template string to process.
  * @returns The evaluated template result of type `T`. If not a valid template, returns the original value.
  */
 export const processTemplate = <T = unknown>(
   hass: HomeAssistant,
-  navbar?: NavbarCard,
+  navbar?: InavbarCard,
   template?: unknown,
   options?: {
     returnNullIfInvalid?: boolean;
@@ -86,7 +86,7 @@ export const processTemplate = <T = unknown>(
   try {
     const clean = cleanTemplate(template);
     if (clean === null) {
-      console.error(`[navbar-card] Invalid template format: ${template}`);
+      console.error(`[inavbar-card] Invalid template format: ${template}`);
       // TODO add proper typing for null return
       if (options?.returnNullIfInvalid) return null as T;
       return template as T;
@@ -119,7 +119,7 @@ export const processTemplate = <T = unknown>(
     if (result === undefined) {
       if (!options?.disableEmptyReturnCheck) {
         console.error(
-          `[navbar-card] Template did not return a value: ${template}`,
+          `[inavbar-card] Template did not return a value: ${template}`,
         );
       }
       // TODO add proper typing for null return
@@ -129,7 +129,7 @@ export const processTemplate = <T = unknown>(
 
     return result;
   } catch (err) {
-    console.error(`[navbar-card] Error evaluating template: ${err}`);
+    console.error(`[inavbar-card] Error evaluating template: ${err}`);
     // TODO add proper typing for null return
     if (options?.returnNullIfInvalid) return null as T;
     return template as T;
@@ -153,7 +153,7 @@ export const processBadgeTemplate = (
     const func = new Function('states', `return ${template}`);
     return Boolean(func(hass.states));
   } catch (err) {
-    console.error('[navbar-card] Error evaluating badge template:', err);
+    console.error('[inavbar-card] Error evaluating badge template:', err);
     return false;
   }
 };

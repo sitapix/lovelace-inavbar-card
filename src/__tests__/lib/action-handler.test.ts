@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { InavbarCard } from '@/inavbar-card';
 import { executeAction } from '@/lib/action-handler';
-import type { NavbarCard } from '@/navbar-card';
 import { NavbarCustomActions } from '@/types';
 
 type HaRootWithQuickBar = HTMLElement & {
   _showQuickBar?: ReturnType<typeof vi.fn>;
 };
 
-const createContext = () => ({ config: {} }) as unknown as NavbarCard;
+const createContext = () => ({ config: {} }) as unknown as InavbarCard;
 
 const mountHaRoot = (showQuickBar?: ReturnType<typeof vi.fn>) => {
   const haRoot = document.createElement('home-assistant') as HaRootWithQuickBar;

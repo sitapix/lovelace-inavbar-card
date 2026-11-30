@@ -1,6 +1,6 @@
 import {
   DEFAULT_NAVBAR_CONFIG,
-  type NavbarCardConfig,
+  type InavbarCardConfig,
   type WidgetPosition,
 } from '@/types/config';
 
@@ -9,13 +9,13 @@ import { findHuiRoot } from './dom';
 /**
  * Dashboard auto padding.
  *
- * Every navbar-card on the page shares this module, so `cardPaddings` holds the
+ * Every inavbar-card on the page shares this module, so `cardPaddings` holds the
  * padding of all connected cards. Each card registers and unregisters itself
  * through `setDashboardPadding` / `removeDashboardPadding`, and the largest
  * padding on each side is applied through a single style element in hui-root.
  */
 
-const DASHBOARD_PADDING_STYLE_ID = 'navbar-card-forced-padding-styles';
+const DASHBOARD_PADDING_STYLE_ID = 'inavbar-card-forced-padding-styles';
 
 /** Padding in px a card reserves on each side of the dashboard */
 type CardPadding = {
@@ -27,7 +27,7 @@ type CardPadding = {
   mobile: number;
 };
 
-/** Padding of every connected navbar-card, shared by all instances on the page */
+/** Padding of every connected inavbar-card, shared by all instances on the page */
 const sharedCardPaddings = new Map<HTMLElement, CardPadding>();
 
 /**
@@ -36,7 +36,7 @@ const sharedCardPaddings = new Map<HTMLElement, CardPadding>();
  */
 export const setDashboardPadding = (
   card: HTMLElement,
-  config: NavbarCardConfig | undefined,
+  config: InavbarCardConfig | undefined,
   mediaPlayerPosition: WidgetPosition | null,
 ) => {
   const padding = getCardPadding(config, mediaPlayerPosition);
@@ -54,7 +54,7 @@ export const setDashboardPadding = (
 
   if (!updateStyles()) {
     console.warn(
-      '[navbar-card] Could not find <hui-root>. Custom padding styles will not be applied.',
+      '[inavbar-card] Could not find <hui-root>. Custom padding styles will not be applied.',
     );
   }
 };
@@ -70,7 +70,7 @@ export const removeDashboardPadding = (card: HTMLElement) => {
  * Resolve the padding a card reserves, or undefined if auto padding is disabled.
  */
 const getCardPadding = (
-  config: NavbarCardConfig | undefined,
+  config: InavbarCardConfig | undefined,
   mediaPlayerPosition: WidgetPosition | null,
 ): CardPadding | undefined => {
   const autoPadding = {
@@ -202,7 +202,7 @@ const sidePaddingCss = (media: string, side: 'left' | 'right', px: number) =>
     ? `@media ${media} {
   :not(.edit-mode) > #view {
     padding-${side}: ${px}px !important;
-    --navbar-view-padding-${side}: ${px}px;
+    --inavbar-view-padding-${side}: ${px}px;
   }
 }
 `

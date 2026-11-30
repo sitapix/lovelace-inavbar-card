@@ -1,7 +1,7 @@
 import { navigate } from 'custom-card-helpers';
 
 import type { PopupItem, Route } from '@/components/navbar';
-import type { NavbarCard } from '@/navbar-card';
+import type { InavbarCard } from '@/inavbar-card';
 import {
   NavbarCustomActions,
   type QuickbarActionConfig,
@@ -22,7 +22,7 @@ import {
  */
 export const ACTIONS_WITH_CUSTOM_ENTITY = ['more-info', 'toggle'];
 
-/** Maps navbar-card `mode` values to HA quickbar section names. */
+/** Maps inavbar-card `mode` values to HA quickbar section names. */
 const QUICKBAR_MODES = {
   commands: 'command',
   devices: 'device',
@@ -97,7 +97,7 @@ const openQuickbar = (action: QuickbarActionConfig) => {
  * Generic handler for tap, hold, and double tap actions.
  */
 export const executeAction = (params: {
-  context: NavbarCard;
+  context: InavbarCard;
   target: HTMLElement;
   action:
     | RouteItem['tap_action']
@@ -131,7 +131,7 @@ export const executeAction = (params: {
       const popupItems = route.popup.items;
       if (!popupItems) {
         console.error(
-          `[navbar-card] No popup items found for route: ${route.label}`,
+          `[inavbar-card] No popup items found for route: ${route.label}`,
         );
       } else {
         triggerHaptic(context, actionType);

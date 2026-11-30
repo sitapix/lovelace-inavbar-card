@@ -5,8 +5,8 @@ title: Media player
 When enabled, this configuration displays a media player widget above or alongside the navbar. You can configure one or multiple players. With multiple players, a carousel appears with dot indicators and swipe/drag to switch between them. The widget is shown when any configured player is `playing` or `paused` (or when a custom `show` template evaluates to true).
 
 <figure markdown="span">
-    ![Media player above the navbar on a phone](../../img/configuration/navbar-card_media-player.png#only-light){ width="470" }
-    ![Media player above the navbar on a phone](../../img/configuration/navbar-card_media-player_dark.png#only-dark){ width="470" }
+    ![Media player above the navbar on a phone](../../img/configuration/inavbar-card_media-player.png#only-light){ width="470" }
+    ![Media player above the navbar on a phone](../../img/configuration/inavbar-card_media-player_dark.png#only-dark){ width="470" }
 </figure>
 
 ## Options
@@ -50,14 +50,14 @@ media_player:
 ```
 
 <figure markdown="span">
-    ![Media player carousel](../../img/configuration/navbar-card_media-player-carousel.png#only-light){ width="470" }
-    ![Media player carousel](../../img/configuration/navbar-card_media-player-carousel_dark.png#only-dark){ width="470" }
+    ![Media player carousel](../../img/configuration/inavbar-card_media-player-carousel.png#only-light){ width="470" }
+    ![Media player carousel](../../img/configuration/inavbar-card_media-player-carousel_dark.png#only-dark){ width="470" }
 </figure>
 
 ### Desktop position
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 desktop:
   position: left
 media_player:
@@ -67,8 +67,8 @@ media_player:
 ```
 
 <figure markdown="span">
-    ![Media player at the top right, with the navbar on the left](../../img/configuration/navbar-card_media-player-position.png#only-light){ width="505" }
-    ![Media player at the top right, with the navbar on the left](../../img/configuration/navbar-card_media-player-position_dark.png#only-dark){ width="505" }
+    ![Media player at the top right, with the navbar on the left](../../img/configuration/inavbar-card_media-player-position.png#only-light){ width="505" }
+    ![Media player at the top right, with the navbar on the left](../../img/configuration/inavbar-card_media-player-position_dark.png#only-dark){ width="505" }
 </figure>
 
 ### Dynamic entity with template

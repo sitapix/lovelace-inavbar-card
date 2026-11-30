@@ -27,7 +27,7 @@ export enum NavbarCustomActions {
   customJSAction = 'custom-js-action',
 }
 
-// Custom navbar-card actions
+// Custom inavbar-card actions
 type PopupActionConfig = {
   action: NavbarCustomActions.openPopup;
 };
@@ -96,10 +96,19 @@ export type RouteItemBase = {
   selected_color?: JSTemplatable<string>;
 };
 
+// Where a detached route sits: after the bar (`true` is `end`) or before it
+export type DetachedPlacement = boolean | 'start' | 'end';
+
 // Type for popup menu items (don't include popup property to avoid circular references)
 export type PopupItem = RouteItemBase;
 // Main route item type
 export type RouteItem = RouteItemBase & {
+  /**
+   * Take the route out of the bar and show it as a round glass button next to
+   * it: `end` (or `true`) after the bar, `start` before it. For routes that
+   * are not destinations, such as one that opens a popup or goes back.
+   */
+  detached?: DetachedPlacement;
   popup?: PopupItem[];
   // Alias for backward compatibility
   submenu?: PopupItem[];
@@ -145,11 +154,20 @@ type MediaPlayerConfig = {
   // TODO JLAQ: add support for global actions?
 };
 
+// Liquid Glass material configuration
+export type GlassConfig = {
+  /**
+   * Bend the dashboard behind the glass. `auto` enables it in browsers that
+   * can apply SVG filters to a backdrop (Chromium), `on` forces it.
+   */
+  refraction?: 'auto' | 'on' | 'off';
+};
+
 // Display mode configuration
 export type NavbarDisplayMode = 'floating' | 'docked';
 
 // Main card configuration
-export type NavbarCardConfig = {
+export type InavbarCardConfig = {
   routes: RouteItem[];
   media_player?: MediaPlayerConfig;
   template?: string;
@@ -172,6 +190,7 @@ export type NavbarCardConfig = {
     safe_area?: boolean;
     hidden?: JSTemplatable<boolean>;
   };
+  glass?: GlassConfig;
   styles?: string;
   haptic?: boolean | HapticConfig;
 };
@@ -181,8 +200,11 @@ export const DEFAULT_NAVBAR_CONFIG = {
     min_width: 768,
     mode: 'floating',
     position: DesktopPosition.bottom,
-    show_labels: false,
+    show_labels: true,
     show_popup_label_backgrounds: false,
+  },
+  glass: {
+    refraction: 'auto',
   },
   haptic: {
     double_tap_action: true,
@@ -195,7 +217,7 @@ export const DEFAULT_NAVBAR_CONFIG = {
       desktop_px: 100,
       enabled: true,
       media_player_px: 100,
-      mobile_px: 80,
+      mobile_px: 100,
     },
     reflect_child_state: false,
   },
@@ -204,16 +226,16 @@ export const DEFAULT_NAVBAR_CONFIG = {
     desktop_position: WidgetPosition.bottomCenter,
   },
   mobile: {
-    mode: 'docked',
+    mode: 'floating',
     safe_area: false,
-    show_labels: false,
+    show_labels: true,
     show_popup_label_backgrounds: false,
   },
   routes: [],
   template: undefined,
-} as const satisfies NavbarCardConfig;
+} as const satisfies InavbarCardConfig;
 
-export const STUB_CONFIG: NavbarCardConfig = {
+export const STUB_CONFIG: InavbarCardConfig = {
   routes: [
     { icon: 'mdi:home', label: 'Home', url: window.location.pathname },
     {

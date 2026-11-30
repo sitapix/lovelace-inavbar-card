@@ -1,11 +1,11 @@
 ---
 title: Custom actions
-description: Learn about the custom actions available in Navbar Card, including popups, navigation, and advanced JavaScript interactions
+description: Learn about the custom actions available in iNavbar Card, including popups, navigation, and advanced JavaScript interactions
 ---
 
 # Custom actions
 
-Navbar Card extends Home Assistant's standard actions with additional functionality designed specifically for navigation and user interaction. These custom actions provide powerful ways to enhance your dashboard's usability.
+iNavbar Card extends Home Assistant's standard actions with additional functionality designed specifically for navigation and user interaction. These custom actions provide powerful ways to enhance your dashboard's usability.
 
 ## Available actions
 
@@ -29,7 +29,7 @@ In addition to [Home Assistant's standard actions](https://www.home-assistant.io
 Create a route with a popup menu for quick access to common actions:
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 routes:
   - icon: mdi:dots-horizontal
     label: More
@@ -51,7 +51,7 @@ routes:
 Use different gestures for different actions:
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 routes:
   - icon: mdi:lightbulb-outline
     label: Lights
@@ -70,7 +70,7 @@ routes:
 Execute custom JavaScript code for advanced functionality:
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 routes:
   - icon: mdi:code-braces
     label: Custom Action

@@ -1,4 +1,4 @@
-type: custom:navbar-card
+type: custom:inavbar-card
 mobile:
   show_labels: true
   safe_area: true
@@ -30,7 +30,7 @@ styles: |
     margin: auto 4px;
     padding: 0 16px 0 8px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--navbar-primary-color) 20%, transparent);
+    background: color-mix(in srgb, var(--inavbar-primary-color) 20%, transparent);
   }
   .mobile .route.active .button {
     width: 32px;

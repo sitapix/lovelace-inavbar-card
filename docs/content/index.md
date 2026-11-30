@@ -8,9 +8,9 @@ hide:
 
 <div class="nc-hero__text" markdown>
 
-# Navbar Card
+# iNavbar Card
 
-**`navbar-card`** is a custom Lovelace card that adds a navigation bar to your Home Assistant dashboards.
+**`inavbar-card`** is a custom Lovelace card that adds a navigation bar to your Home Assistant dashboards.
 { .nc-hero__lead }
 
 Inspired by [Adaptive Mushroom](https://community.home-assistant.io/t/adaptive-mushroom/640308) and [Material Design](https://m3.material.io/). Minimal, responsive, and easy to configure.
@@ -22,14 +22,14 @@ Inspired by [Adaptive Mushroom](https://community.home-assistant.io/t/adaptive-m
 
 <div class="nc-hero__image" markdown>
 
-![Navbar Card on a phone](img/home/navbar-card_home.png#only-light){ width="470" }
-![Navbar Card on a phone](img/home/navbar-card_home_dark.png#only-dark){ width="470" }
+![iNavbar Card on a phone](img/home/inavbar-card_home.png#only-light){ width="470" }
+![iNavbar Card on a phone](img/home/inavbar-card_home_dark.png#only-dark){ width="470" }
 
 </div>
 
 </div>
 
-## Why Navbar Card?
+## Why iNavbar Card?
 
 <div class="grid cards nc-features" markdown>
 
@@ -55,7 +55,7 @@ Inspired by [Adaptive Mushroom](https://community.home-assistant.io/t/adaptive-m
 
     Set up a navbar once and reuse it on all your dashboards.
 
-    [:octicons-arrow-right-24: Navbar templates](docs/advanced/navbar-templates.md)
+    [:octicons-arrow-right-24: Navbar templates](docs/advanced/inavbar-templates.md)
 
 -   :material-gesture-tap:{ .lg } **Customizable actions**
 
@@ -96,7 +96,7 @@ Inspired by [Adaptive Mushroom](https://community.home-assistant.io/t/adaptive-m
 </div>
 
 ```yaml
-type: custom:navbar-card
+type: custom:inavbar-card
 desktop:
   position: left
   show_labels: true
@@ -138,7 +138,7 @@ routes:
 
     ---
 
-    If you enjoy using Navbar Card, you can find ways to support the project here.
+    If you enjoy using iNavbar Card, you can find ways to support the project here.
 
     [:octicons-arrow-right-24: Support the project](docs/help/support.md)
 

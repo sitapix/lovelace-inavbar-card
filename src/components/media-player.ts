@@ -3,8 +3,8 @@ import { html } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { keyed } from 'lit/directives/keyed.js';
 
+import type { InavbarCard } from '@/inavbar-card';
 import { eventDetection } from '@/lib/event-detection';
-import type { NavbarCard } from '@/navbar-card';
 import {
   DEFAULT_NAVBAR_CONFIG,
   type MediaPlayerPlayerConfig,
@@ -26,11 +26,11 @@ export class MediaPlayer {
     { key: string; position: number }
   >();
 
-  constructor(private readonly _navbarCard: NavbarCard) {}
+  constructor(private readonly _inavbarCard: InavbarCard) {}
 
   get desktop_position(): WidgetPosition {
     return (
-      this._navbarCard.config?.media_player?.desktop_position ??
+      this._inavbarCard.config?.media_player?.desktop_position ??
       DEFAULT_NAVBAR_CONFIG.media_player.desktop_position
     );
   }
@@ -39,14 +39,14 @@ export class MediaPlayer {
    * Check if the media player widget should be shown.
    */
   public isVisible = (): { visible: boolean; error?: string } => {
-    const config = this._navbarCard.config?.media_player;
+    const config = this._inavbarCard.config?.media_player;
     const players = config?.players ?? [];
     if (players.length === 0) return { visible: false };
 
     if (config?.show != null) {
       const widgetVisible = processTemplate<boolean>(
-        this._navbarCard._hass,
-        this._navbarCard,
+        this._inavbarCard._hass,
+        this._inavbarCard,
         config.show,
       );
       if (!widgetVisible) return { visible: false };
@@ -66,7 +66,7 @@ export class MediaPlayer {
     const { visible } = this.isVisible();
     if (!visible) return html``;
 
-    const allPlayers = this._navbarCard.config?.media_player?.players ?? [];
+    const allPlayers = this._inavbarCard.config?.media_player?.players ?? [];
     const visiblePlayers = allPlayers.filter(
       p => this._isPlayerVisible(p).visible,
     );
@@ -90,7 +90,7 @@ export class MediaPlayer {
     error?: string;
   } {
     const entity = this._resolveEntity(player);
-    const state = this._navbarCard._hass.states[entity ?? ''];
+    const state = this._inavbarCard._hass.states[entity ?? ''];
 
     if (!(state && entity)) {
       return { error: `Entity not found "${entity}"`, visible: true };
@@ -99,8 +99,8 @@ export class MediaPlayer {
     if (player.show != null) {
       return {
         visible: processTemplate<boolean>(
-          this._navbarCard._hass,
-          this._navbarCard,
+          this._inavbarCard._hass,
+          this._inavbarCard,
           player.show,
         ),
       };
@@ -114,8 +114,8 @@ export class MediaPlayer {
    */
   private _resolveEntity(player: MediaPlayerPlayerConfig): string | null {
     return processTemplate<string>(
-      this._navbarCard._hass,
-      this._navbarCard,
+      this._inavbarCard._hass,
+      this._inavbarCard,
       player.entity,
     );
   }
@@ -123,8 +123,8 @@ export class MediaPlayer {
   private _resolveIcon(player: MediaPlayerPlayerConfig): string | null {
     return player.icon
       ? processTemplate<string>(
-          this._navbarCard._hass,
-          this._navbarCard,
+          this._inavbarCard._hass,
+          this._inavbarCard,
           player.icon,
         )
       : null;
@@ -139,8 +139,8 @@ export class MediaPlayer {
   ): string {
     return player.title
       ? processTemplate<string>(
-          this._navbarCard._hass,
-          this._navbarCard,
+          this._inavbarCard._hass,
+          this._inavbarCard,
           player.title,
         )
       : (state.attributes.media_title ?? '');
@@ -155,8 +155,8 @@ export class MediaPlayer {
   ): string {
     return player.subtitle
       ? processTemplate<string>(
-          this._navbarCard._hass,
-          this._navbarCard,
+          this._inavbarCard._hass,
+          this._inavbarCard,
           player.subtitle,
         )
       : (state.attributes.media_artist ?? '');
@@ -165,10 +165,10 @@ export class MediaPlayer {
   private _handlePlayPause = (e: MouseEvent, entity: string) => {
     e.preventDefault();
     e.stopPropagation();
-    const state = this._navbarCard._hass.states[entity];
+    const state = this._inavbarCard._hass.states[entity];
     if (!state) return;
     const action = state.state === 'playing' ? 'media_pause' : 'media_play';
-    this._navbarCard._hass.callService('media_player', action, {
+    this._inavbarCard._hass.callService('media_player', action, {
       entity_id: entity,
     });
   };
@@ -176,7 +176,7 @@ export class MediaPlayer {
   private _handleSkipNext = (e: MouseEvent, entity: string) => {
     e.preventDefault();
     e.stopPropagation();
-    this._navbarCard._hass.callService('media_player', 'media_next_track', {
+    this._inavbarCard._hass.callService('media_player', 'media_next_track', {
       entity_id: entity,
     });
   };
@@ -200,12 +200,12 @@ export class MediaPlayer {
     }
 
     e.preventDefault();
-    const count = this._navbarCard.config?.media_player?.players?.length ?? 0;
+    const count = this._inavbarCard.config?.media_player?.players?.length ?? 0;
     const atEdge =
       (this._activeIndex === 0 && dx > 0) ||
       (this._activeIndex === count - 1 && dx < 0);
     this._dragOffset = atEdge ? dx * 0.2 : dx;
-    this._navbarCard.requestUpdate();
+    this._inavbarCard.requestUpdate();
   };
 
   private _onPointerUp = (e: PointerEvent) => {
@@ -218,7 +218,7 @@ export class MediaPlayer {
     el.releasePointerCapture(e.pointerId);
 
     const threshold = el.offsetWidth * 0.3;
-    const count = this._navbarCard.config?.media_player?.players?.length ?? 0;
+    const count = this._inavbarCard.config?.media_player?.players?.length ?? 0;
 
     if (this._dragOffset < -threshold && this._activeIndex < count - 1) {
       this._activeIndex++;
@@ -228,7 +228,7 @@ export class MediaPlayer {
 
     this._dragOffset = 0;
     this._isDragging = false;
-    this._navbarCard.requestUpdate();
+    this._inavbarCard.requestUpdate();
   };
 
   private _onPointerCancel = (e: PointerEvent) => {
@@ -236,7 +236,7 @@ export class MediaPlayer {
     this._trackPointerId = null;
     this._isDragging = false;
     this._dragOffset = 0;
-    this._navbarCard.requestUpdate();
+    this._inavbarCard.requestUpdate();
   };
 
   /**
@@ -247,7 +247,7 @@ export class MediaPlayer {
     options: { isInsideNavbar: boolean },
   ) {
     const entity = this._resolveEntity(player);
-    const state = this._navbarCard._hass.states[entity ?? ''];
+    const state = this._inavbarCard._hass.states[entity ?? ''];
 
     if (!(state && entity)) {
       return html`<ha-card class="media-player error">
@@ -255,7 +255,7 @@ export class MediaPlayer {
       </ha-card>`;
     }
 
-    const deviceClass = this._navbarCard.isDesktop ? 'desktop' : 'mobile';
+    const deviceClass = this._inavbarCard.isDesktop ? 'desktop' : 'mobile';
 
     return html`
       <ha-card
@@ -269,7 +269,7 @@ export class MediaPlayer {
           [deviceClass]: true,
         })}"
         ${eventDetection({
-          context: this._navbarCard,
+          context: this._inavbarCard,
           doubleTap: player.double_tap_action,
           hold: player.hold_action,
           tap: player.tap_action ?? { action: 'more-info', entity },
@@ -286,7 +286,7 @@ export class MediaPlayer {
     players: MediaPlayerPlayerConfig[],
     options: { isInsideNavbar: boolean },
   ) {
-    const deviceClass = this._navbarCard.isDesktop ? 'desktop' : 'mobile';
+    const deviceClass = this._inavbarCard.isDesktop ? 'desktop' : 'mobile';
     const pct = -(this._activeIndex * 100);
     const gapPx = -(this._activeIndex * CAROUSEL_GAP) + this._dragOffset;
     const transition = this._isDragging ? 'none' : 'transform 0.3s ease-out';
@@ -334,7 +334,7 @@ export class MediaPlayer {
    */
   private _renderSlide(player: MediaPlayerPlayerConfig) {
     const entity = this._resolveEntity(player);
-    const state = this._navbarCard._hass.states[entity ?? ''];
+    const state = this._inavbarCard._hass.states[entity ?? ''];
 
     if (!(state && entity)) {
       return html`<ha-card class="media-player error">
@@ -346,7 +346,7 @@ export class MediaPlayer {
       <ha-card
         class="media-player"
         ${eventDetection({
-          context: this._navbarCard,
+          context: this._inavbarCard,
           doubleTap: player.double_tap_action,
           hold: player.hold_action,
           tap: player.tap_action ?? { action: 'more-info', entity },
@@ -430,7 +430,7 @@ export class MediaPlayer {
     const title = this._resolveTitle(player, state);
     const subtitle = this._resolveSubtitle(player, state);
     const albumBg =
-      this._navbarCard.config?.media_player?.album_cover_background ??
+      this._inavbarCard.config?.media_player?.album_cover_background ??
       DEFAULT_NAVBAR_CONFIG.media_player.album_cover_background;
 
     return html`

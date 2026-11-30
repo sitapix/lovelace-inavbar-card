@@ -1,10 +1,10 @@
 # Development Guidelines
 
-This document outlines the development practices and guidelines for contributing to the Lovelace Navbar Card project.
+This document outlines the development practices and guidelines for contributing to the Lovelace iNavbar Card project.
 
 ## Project Overview
 
-Lovelace Navbar Card is a custom card for Home Assistant's Lovelace UI, built with TypeScript and Lit. It provides a customizable navigation bar that enhances the Home Assistant user interface.
+Lovelace iNavbar Card is a custom card for Home Assistant's Lovelace UI, built with TypeScript and Lit. It provides a customizable navigation bar that enhances the Home Assistant user interface.
 
 ## Technology Stack
 
@@ -131,11 +131,11 @@ Before committing code, ensure:
 Documentation is a Python project in `docs/` (dependencies pinned in `docs/requirements.txt`):
 
 - `bun run docs:setup` - One-time setup (creates `docs/.venv` and installs MkDocs Material)
-- `bun run docs` - Start documentation development server at http://127.0.0.1:8000/lovelace-navbar-card/ (also reachable from other devices on your network at `http://<your-ip>:8000/lovelace-navbar-card/`)
+- `bun run docs` - Start documentation development server at http://127.0.0.1:8000/lovelace-navbar-card/ (also reachable from other devices on your network at `http://<your-ip>:8000/lovelace-inavbar-card/`)
 - `bun run docs:build` - Build documentation site into `docs/build/` (strict: fails on broken links)
 - `bun run docs:screenshots` - Build the card and render docs screenshots as transparent 2x PNGs in headless Chrome (no Home Assistant needed):
   - `bun run docs:screenshots [shot names...]` - Shots defined in `scripts/docs-screenshots/shots.ts`
-  - `bun run docs:screenshots shot config.yaml -o out.png` - One navbar-card configuration
+  - `bun run docs:screenshots shot config.yaml -o out.png` - One inavbar-card configuration
   - `bun run docs:screenshots compare a.yaml b.yaml -o out.png` - Configurations side by side
   - Options: `--phone` renders each config in mobile mode inside the bottom of a mocked phone, `--theme light|dark|both` (dark is saved as `<out>_dark.png`), `--force` overwrites images tracked by git (skipped otherwise), `--serve` prints the page URLs to inspect them in a browser instead of capturing
   - Uses the macOS Chrome by default, set `CHROME_PATH` to override. Theme colors live in `scripts/docs-screenshots/themes.ts`. MDI icons and the Roboto font are fetched from pinned `@mdi/svg` / `@fontsource/roboto` versions and cached in `scripts/docs-screenshots/.cache/`

@@ -3,27 +3,27 @@ import { classMap } from 'lit/directives/class-map.js';
 
 import { isColor } from '@/components/color';
 import type { BaseRoute } from '@/components/navbar';
-import type { NavbarCard } from '@/navbar-card';
+import type { InavbarCard } from '@/inavbar-card';
 import { processTemplate } from '@/utils';
 
 export class Icon {
   constructor(
-    private _navbarCard: NavbarCard,
+    private _inavbarCard: InavbarCard,
     private readonly _route: BaseRoute,
   ) {}
 
   get icon(): string {
     return processTemplate<string>(
-      this._navbarCard._hass,
-      this._navbarCard,
+      this._inavbarCard._hass,
+      this._inavbarCard,
       this._route.data.icon,
     );
   }
 
   get image(): string {
     return processTemplate<string>(
-      this._navbarCard._hass,
-      this._navbarCard,
+      this._inavbarCard._hass,
+      this._inavbarCard,
       this._route.data.image,
     );
   }
@@ -31,8 +31,8 @@ export class Icon {
   /** ha-icon variant for selected state */
   get iconSelected(): string {
     return processTemplate<string>(
-      this._navbarCard._hass,
-      this._navbarCard,
+      this._inavbarCard._hass,
+      this._inavbarCard,
       this._route.data.icon_selected,
     );
   }
@@ -40,8 +40,8 @@ export class Icon {
   /** Image variant for selected state */
   get imageSelected(): string {
     return processTemplate<string>(
-      this._navbarCard._hass,
-      this._navbarCard,
+      this._inavbarCard._hass,
+      this._inavbarCard,
       this._route.data.image_selected,
     );
   }
@@ -49,8 +49,8 @@ export class Icon {
   get iconColor(): string | null {
     try {
       const rawValue = processTemplate<string>(
-        this._navbarCard._hass,
-        this._navbarCard,
+        this._inavbarCard._hass,
+        this._inavbarCard,
         this._route.data.icon_color,
       );
       // If the template was not properly processed, return null
@@ -61,8 +61,12 @@ export class Icon {
     }
   }
 
-  public render() {
-    const isSelected = this._route.selected;
+  /**
+   * @param forceSelected Render the selected variant regardless of the route
+   * state, used by the tinted copy shown through the selection lens
+   */
+  public render(forceSelected = false) {
+    const isSelected = forceSelected || this._route.selected;
     const resolvedImage = this.image;
     const resolvedImageSelected = this.imageSelected;
     const resolvedIcon = this.icon;

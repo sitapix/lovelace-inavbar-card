@@ -1,4 +1,4 @@
-type: custom:navbar-card
+type: custom:inavbar-card
 routes:
   - url: /lovelace/home
     icon: mdi:home
@@ -17,5 +17,5 @@ routes:
     url: /config/info
 styles: |
   .navbar {
-    --navbar-primary-color: red;
+    --inavbar-primary-color: red;
   }

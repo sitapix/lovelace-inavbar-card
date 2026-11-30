@@ -1,7 +1,7 @@
 import { css, html } from 'lit';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { NavbarCardConfig } from '@/types/config';
+import type { InavbarCardConfig } from '@/types/config';
 
 import {
   conditionallyRender,
@@ -17,7 +17,7 @@ import {
 interface MockLovelacePanel extends HTMLElement {
   lovelace?: {
     config: {
-      'navbar-templates'?: Record<string, NavbarCardConfig>;
+      'inavbar-templates'?: Record<string, InavbarCardConfig>;
     };
   };
 }
@@ -108,7 +108,7 @@ describe('DOM utilities', () => {
       // Mock lovelace config
       (lovelacePanel as MockLovelacePanel).lovelace = {
         config: {
-          'navbar-templates': mockTemplates,
+          'inavbar-templates': mockTemplates,
         },
       };
 
@@ -289,10 +289,10 @@ describe('DOM utilities', () => {
       injectStyles(mockRoot, defaultStyles, userStyles);
 
       const defaultStyleEl = mockRoot.shadowRoot?.querySelector(
-        '#navbar-card-default-styles',
+        '#inavbar-card-default-styles',
       ) as HTMLStyleElement;
       const userStyleEl = mockRoot.shadowRoot?.querySelector(
-        '#navbar-card-user-styles',
+        '#inavbar-card-user-styles',
       ) as HTMLStyleElement;
 
       expect(defaultStyleEl).toBeTruthy();
@@ -307,7 +307,7 @@ describe('DOM utilities', () => {
 
       // Add existing styles
       const existingDefaultStyle = document.createElement('style');
-      existingDefaultStyle.id = 'navbar-card-default-styles';
+      existingDefaultStyle.id = 'inavbar-card-default-styles';
       existingDefaultStyle.textContent = 'old default styles';
       mockRoot.shadowRoot?.appendChild(existingDefaultStyle);
 
@@ -325,7 +325,7 @@ describe('DOM utilities', () => {
       injectStyles(mockRoot, defaultStyles, userStyles);
 
       const defaultStyleEl = mockRoot.shadowRoot?.querySelector(
-        '#navbar-card-default-styles',
+        '#inavbar-card-default-styles',
       ) as HTMLStyleElement;
       expect(defaultStyleEl.textContent).not.toContain('old default styles');
       expect(defaultStyleEl.textContent).toContain('margin: 0');

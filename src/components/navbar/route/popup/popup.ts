@@ -2,7 +2,7 @@ import { type CSSResult, css, html } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 
 import { PopupItem } from '@/components/navbar';
-import type { NavbarCard } from '@/navbar-card';
+import type { InavbarCard } from '@/inavbar-card';
 import { DesktopPosition, type PopupItem as PopupItemDef } from '@/types';
 
 export class Popup {
@@ -10,12 +10,12 @@ export class Popup {
   private _backdropClickListener?: (e: Event) => void;
 
   constructor(
-    private _navbarCard: NavbarCard,
+    private _inavbarCard: InavbarCard,
     _popupItemData: PopupItemDef[],
   ) {
     _popupItemData.forEach((_itemData, _index) => {
       this._popupItems.push(
-        new PopupItem(this._navbarCard, this, _itemData, _index),
+        new PopupItem(this._inavbarCard, this, _itemData, _index),
       );
     });
   }
@@ -26,7 +26,7 @@ export class Popup {
 
   get backdrop(): HTMLElement | null {
     return (
-      this._navbarCard.shadowRoot?.querySelector('.navbar-popup-backdrop') ??
+      this._inavbarCard.shadowRoot?.querySelector('.navbar-popup-backdrop') ??
       null
     );
   }
@@ -37,9 +37,9 @@ export class Popup {
     const { style, labelPositionClassName, popupDirectionClassName } =
       this._getPopupStyles(
         anchorRect,
-        !this._navbarCard.isDesktop
+        !this._inavbarCard.isDesktop
           ? 'mobile'
-          : (this._navbarCard.config?.desktop?.position ??
+          : (this._inavbarCard.config?.desktop?.position ??
               DesktopPosition.bottom),
       );
 
@@ -47,15 +47,15 @@ export class Popup {
       this.items.length,
     );
 
-    this._navbarCard.focusedPopup = html`
+    this._inavbarCard.focusedPopup = html`
       <div class="navbar-popup-backdrop"></div>
       <div
         class=${classMap({
           'navbar-popup': true,
           [popupDirectionClassName]: true,
           [labelPositionClassName]: true,
-          desktop: this._navbarCard.isDesktop ?? false,
-          mobile: !this._navbarCard.isDesktop,
+          desktop: this._inavbarCard.isDesktop ?? false,
+          mobile: !this._inavbarCard.isDesktop,
           popuplabelbackground: this._shouldShowLabelBackground(),
         })}
         style="${style}; --popup-item-stagger-step: ${popupStaggerStep}s;">
@@ -69,8 +69,9 @@ export class Popup {
 
     // Trigger animations after element is rendered
     requestAnimationFrame(() => {
-      const popup = this._navbarCard.shadowRoot?.querySelector('.navbar-popup');
-      const backdrop = this._navbarCard.shadowRoot?.querySelector(
+      const popup =
+        this._inavbarCard.shadowRoot?.querySelector('.navbar-popup');
+      const backdrop = this._inavbarCard.shadowRoot?.querySelector(
         '.navbar-popup-backdrop',
       );
       if (popup && backdrop) {
@@ -99,7 +100,7 @@ export class Popup {
   }
 
   public close(): void {
-    const popup = this._navbarCard.shadowRoot?.querySelector('.navbar-popup');
+    const popup = this._inavbarCard.shadowRoot?.querySelector('.navbar-popup');
 
     // Remove backdrop listener
     if (this._backdropClickListener && this.backdrop) {
@@ -113,19 +114,19 @@ export class Popup {
 
       // Wait for transitions to complete before removing
       setTimeout(() => {
-        this._navbarCard.focusedPopup = null;
+        this._inavbarCard.focusedPopup = null;
       }, 200);
     } else {
-      this._navbarCard.focusedPopup = null;
+      this._inavbarCard.focusedPopup = null;
     }
     // Remove Escape key listener when popup is closed
     window.removeEventListener('keydown', this._onPopupKeyDownListener);
   }
 
   protected _shouldShowLabelBackground = (): boolean => {
-    const enabled = this._navbarCard.isDesktop
-      ? this._navbarCard.config?.desktop?.show_popup_label_backgrounds
-      : this._navbarCard.config?.mobile?.show_popup_label_backgrounds;
+    const enabled = this._inavbarCard.isDesktop
+      ? this._inavbarCard.config?.desktop?.show_popup_label_backgrounds
+      : this._inavbarCard.config?.mobile?.show_popup_label_backgrounds;
     return !!enabled;
   };
 
@@ -215,7 +216,7 @@ export class Popup {
   }
 
   private _onPopupKeyDownListener = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && this._navbarCard.focusedPopup) {
+    if (e.key === 'Escape' && this._inavbarCard.focusedPopup) {
       e.preventDefault();
       this.close();
     }

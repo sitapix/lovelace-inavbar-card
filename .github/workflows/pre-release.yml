@@ -49,8 +49,8 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: ./dist/navbar-card.js
-          name: NavbarCard ${{ steps.beta.outputs.version }}
+          files: ./dist/inavbar-card.js
+          name: InavbarCard ${{ steps.beta.outputs.version }}
           tag_name: ${{ steps.beta.outputs.version }}
           draft: true
           prerelease: true

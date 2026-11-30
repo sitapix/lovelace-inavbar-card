@@ -1,7 +1,7 @@
 import type { HomeAssistant } from 'custom-card-helpers';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { NavbarCard } from '@/navbar-card';
+import type { InavbarCard } from '@/inavbar-card';
 import type { RouteItem } from '@/types/config';
 import {
   cleanTemplate,
@@ -12,7 +12,7 @@ import {
 
 describe('Template utilities', () => {
   let mockHass: HomeAssistant;
-  let mockNavbar: NavbarCard;
+  let mockNavbar: InavbarCard;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -71,7 +71,7 @@ describe('Template utilities', () => {
       },
     } as unknown as HomeAssistant;
 
-    mockNavbar = { isDesktop: true } as NavbarCard;
+    mockNavbar = { isDesktop: true } as InavbarCard;
   });
 
   describe('isTemplate', () => {
@@ -196,7 +196,7 @@ describe('Template utilities', () => {
       expect(result).toBe(template);
       expect(spy).toHaveBeenCalledWith(
         expect.stringContaining(
-          '[navbar-card] Template did not return a value',
+          '[inavbar-card] Template did not return a value',
         ),
       );
     });
@@ -224,7 +224,7 @@ describe('Template utilities', () => {
       expect(result).toBe(emptyTemplate);
       expect(spy).toHaveBeenCalledWith(
         expect.stringContaining(
-          '[navbar-card] Template did not return a value',
+          '[inavbar-card] Template did not return a value',
         ),
       );
     });

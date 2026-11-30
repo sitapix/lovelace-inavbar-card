@@ -1,6 +1,6 @@
 import type { HomeAssistant } from 'custom-card-helpers';
 
-import type { NavbarCardConfig } from '@/types';
+import type { InavbarCardConfig } from '@/types';
 
 import { getLovelace, getNavbarTemplates } from './dom';
 
@@ -8,18 +8,18 @@ import { getLovelace, getNavbarTemplates } from './dom';
  * Shared navbar templates.
  *
  * Templates saved from the visual editor are stored in a dedicated dashboard,
- * hidden from the sidebar, so every navbar-card can use them from any
+ * hidden from the sidebar, so every inavbar-card can use them from any
  * dashboard. They are loaded once per page and reloaded when that dashboard
  * changes.
  */
 
-export const SHARED_TEMPLATES_DASHBOARD = 'navbar-card-templates';
+export const SHARED_TEMPLATES_DASHBOARD = 'inavbar-card-templates';
 
-export type NavbarTemplates = Record<string, NavbarCardConfig>;
+export type NavbarTemplates = Record<string, InavbarCardConfig>;
 
 type LovelaceConfig = {
   views?: unknown[];
-  'navbar-templates'?: NavbarTemplates;
+  'inavbar-templates'?: NavbarTemplates;
   [key: string]: unknown;
 };
 
@@ -33,7 +33,7 @@ export const getSharedTemplates = () => sharedTemplates;
 
 /**
  * Templates available to a card: shared ones, overridden by the ones defined in
- * the current dashboard under `navbar-templates`.
+ * the current dashboard under `inavbar-templates`.
  */
 export const getAvailableTemplates = (): NavbarTemplates => ({
   ...sharedTemplates,
@@ -76,7 +76,7 @@ const fetchDashboardConfig = async (
 const reload = async (hass: HomeAssistant) => {
   try {
     const config = await fetchDashboardConfig(hass);
-    setSharedTemplates(config?.['navbar-templates'] ?? {});
+    setSharedTemplates(config?.['inavbar-templates'] ?? {});
   } catch {
     setSharedTemplates(sharedTemplates ?? {});
   }
@@ -111,7 +111,7 @@ const createDashboard = async (
       icon: 'mdi:dock-bottom',
       require_admin: false,
       show_in_sidebar: false,
-      title: "Navbar Card templates [don't delete]",
+      title: "iNavbar Card templates [don't delete]",
       type: 'lovelace/dashboards/create',
       url_path: SHARED_TEMPLATES_DASHBOARD,
     });
@@ -122,11 +122,11 @@ const createDashboard = async (
         cards: [
           {
             content:
-              "This dashboard stores the **Navbar Card** templates shared by all your dashboards. Edit them from the Navbar Card visual editor, and don't delete this dashboard.",
+              "This dashboard stores the **iNavbar Card** templates shared by all your dashboards. Edit them from the iNavbar Card visual editor, and don't delete this dashboard.",
             type: 'markdown',
           },
         ],
-        title: 'Navbar Card templates',
+        title: 'iNavbar Card templates',
       },
     ],
   };
@@ -139,12 +139,12 @@ const createDashboard = async (
 export const saveSharedTemplate = async (
   hass: HomeAssistant,
   name: string,
-  config: NavbarCardConfig | null,
+  config: InavbarCardConfig | null,
 ) => {
   const dashboard =
     (await fetchDashboardConfig(hass)) ?? (await createDashboard(hass));
 
-  const templates = { ...dashboard['navbar-templates'] };
+  const templates = { ...dashboard['inavbar-templates'] };
   if (config) {
     templates[name] = config;
   } else {
@@ -152,7 +152,7 @@ export const saveSharedTemplate = async (
   }
 
   await hass.callWS({
-    config: { ...dashboard, 'navbar-templates': templates },
+    config: { ...dashboard, 'inavbar-templates': templates },
     type: 'lovelace/config/save',
     url_path: SHARED_TEMPLATES_DASHBOARD,
   });
@@ -160,7 +160,7 @@ export const saveSharedTemplate = async (
 };
 
 /**
- * Move a template defined in the current dashboard (`navbar-templates`) to the
+ * Move a template defined in the current dashboard (`inavbar-templates`) to the
  * shared templates, keeping its name, so cards using it now use the shared one.
  */
 export const moveDashboardTemplateToShared = async (
@@ -168,7 +168,7 @@ export const moveDashboardTemplateToShared = async (
   name: string,
 ) => {
   const lovelace = getLovelace();
-  const dashboardTemplates = lovelace?.config['navbar-templates'];
+  const dashboardTemplates = lovelace?.config['inavbar-templates'];
   const template = dashboardTemplates?.[name];
   if (!(lovelace && template)) {
     throw new Error(`Template "${name}" not found in this dashboard`);
@@ -180,10 +180,10 @@ export const moveDashboardTemplateToShared = async (
   await saveSharedTemplate(hass, name, template);
 
   const { [name]: _moved, ...remaining } = dashboardTemplates;
-  const { 'navbar-templates': _templates, ...dashboard } = lovelace.config;
+  const { 'inavbar-templates': _templates, ...dashboard } = lovelace.config;
   await lovelace.saveConfig(
     Object.keys(remaining).length > 0
-      ? { ...dashboard, 'navbar-templates': remaining }
+      ? { ...dashboard, 'inavbar-templates': remaining }
       : dashboard,
   );
 };

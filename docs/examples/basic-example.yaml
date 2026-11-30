@@ -1,4 +1,4 @@
-type: custom:navbar-card
+type: custom:inavbar-card
 desktop:
   position: left
   show_labels: true

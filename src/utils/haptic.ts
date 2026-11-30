@@ -1,9 +1,9 @@
-import type { NavbarCard } from '@/navbar-card';
+import type { InavbarCard } from '@/inavbar-card';
 import { DEFAULT_NAVBAR_CONFIG } from '@/types';
 import { fireDOMEvent } from '@/utils';
 
 const shouldTriggerHaptic = (
-  context: NavbarCard,
+  context: InavbarCard,
   actionType: 'tap' | 'hold' | 'double_tap',
   isNavigation = false,
 ): boolean => {
@@ -41,7 +41,7 @@ const shouldTriggerHaptic = (
  * Trigger haptic feedback if the action type is configured to trigger haptic feedback.
  */
 export const triggerHaptic = (
-  context: NavbarCard,
+  context: InavbarCard,
   actionType: 'tap' | 'hold' | 'double_tap',
   isNavigation = false,
 ) => {

@@ -1,20 +1,20 @@
 import { type CSSResult, html, type TemplateResult } from 'lit';
 
-import type { NavbarCardConfig } from '@/types/config';
+import type { InavbarCardConfig } from '@/types/config';
 import type { RippleElement } from '@/types/types';
 
-const DEFAULT_STYLES_ID = 'navbar-card-default-styles';
-const USER_STYLES_ID = 'navbar-card-user-styles';
+const DEFAULT_STYLES_ID = 'inavbar-card-default-styles';
+const USER_STYLES_ID = 'inavbar-card-user-styles';
 
 /**
- * Get a list of user defined navbar-card templates
+ * Get a list of user defined inavbar-card templates
  */
 export const getNavbarTemplates = (): Record<
   string,
-  NavbarCardConfig
+  InavbarCardConfig
 > | null => {
   const lovelace = getLovelace();
-  return lovelace?.config['navbar-templates'] ?? null;
+  return lovelace?.config['inavbar-templates'] ?? null;
 };
 
 /**
@@ -23,7 +23,7 @@ export const getNavbarTemplates = (): Record<
 export const getLovelace = ():
   | {
       config: Record<string, unknown> & {
-        'navbar-templates'?: Record<string, NavbarCardConfig>;
+        'inavbar-templates'?: Record<string, InavbarCardConfig>;
       };
       saveConfig: (config: Record<string, unknown>) => Promise<void>;
     }

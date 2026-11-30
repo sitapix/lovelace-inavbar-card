@@ -3,19 +3,19 @@ import { classMap } from 'lit/directives/class-map.js';
 import { styleMap } from 'lit/directives/style-map.js';
 
 import { BaseRoute, type Popup } from '@/components/navbar';
+import type { InavbarCard } from '@/inavbar-card';
 import { eventDetection } from '@/lib/event-detection';
-import type { NavbarCard } from '@/navbar-card';
 import type { PopupItem as PopupItemDef } from '@/types';
 
 export class PopupItem extends BaseRoute {
   constructor(
-    _navbarCard: NavbarCard,
+    _inavbarCard: InavbarCard,
     private readonly _parentPopup: Popup,
     _data: PopupItemDef,
 
     private readonly _index: number,
   ) {
-    super(_navbarCard, _data);
+    super(_inavbarCard, _data);
   }
 
   public closeParentPopup(): void {
@@ -41,7 +41,7 @@ export class PopupItem extends BaseRoute {
         '--index': this._index,
       })}
       ${eventDetection({
-        context: this._navbarCard,
+        context: this._inavbarCard,
         doubleTap: this.double_tap_action,
         hold: this.hold_action,
         popupItem: this,

@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Find answers to common questions about Navbar Card, including templates, configuration, customization, and troubleshooting
+description: Find answers to common questions about iNavbar Card, including templates, configuration, customization, and troubleshooting
 ---
 
 # Frequently asked questions
@@ -9,22 +9,22 @@ description: Find answers to common questions about Navbar Card, including templ
 
 ??? question "Do I need to copy and paste the configuration every time?"
 
-    No! Use [**navbar templates**](../advanced/navbar-templates.md) to set up a navbar once and reuse it on all your dashboards. Any changes to the template apply to every navbar using it.
+    No! Use [**navbar templates**](../advanced/inavbar-templates.md) to set up a navbar once and reuse it on all your dashboards. Any changes to the template apply to every navbar using it.
 
 ??? question "Where do I create and edit templates?"
 
-    In the visual editor of any navbar, from its **Template** section. See [**navbar templates**](../advanced/navbar-templates.md).
+    In the visual editor of any navbar, from its **Template** section. See [**navbar templates**](../advanced/inavbar-templates.md).
 
 ??? question "How do I customize the appearance?"
 
-    Navbar Card can be styled with CSS variables or direct CSS through the `styles` option. See the [**Styles**](../configuration/styles.md) for all classes and variables.
+    iNavbar Card can be styled with CSS variables or direct CSS through the `styles` option. See the [**Styles**](../configuration/styles.md) for all classes and variables.
 
 ??? question "How do I make the navbar responsive?"
 
-    Navbar Card is responsive by default, but you can customize behavior for different screen sizes:
+    iNavbar Card is responsive by default, but you can customize behavior for different screen sizes:
 
     ```yaml
-    type: custom:navbar-card
+    type: custom:inavbar-card
     desktop:
       position: left
       min_width: 1024 # Switch to desktop mode at 1024px
@@ -43,7 +43,7 @@ description: Find answers to common questions about Navbar Card, including templ
 
 ??? question "How do I add custom actions?"
 
-    Navbar Card supports various action types when interacting with a route or popup item. You can either configure the tap action, hold action or double tap action to your liking. Head over to the [**Custom actions**](../advanced/custom-actions.md) page for more information.
+    iNavbar Card supports various action types when interacting with a route or popup item. You can either configure the tap action, hold action or double tap action to your liking. Head over to the [**Custom actions**](../advanced/custom-actions.md) page for more information.
 
 ## Troubleshooting
 

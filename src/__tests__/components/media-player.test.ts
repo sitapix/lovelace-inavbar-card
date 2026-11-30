@@ -3,18 +3,18 @@ import type { HomeAssistant } from 'custom-card-helpers';
 import { render } from 'lit';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { NavbarCardConfig } from '@/types';
+import type { InavbarCardConfig } from '@/types';
 
 import { MediaPlayer } from '../../components/media-player';
-import { NavbarCard } from '../../navbar-card';
+import { InavbarCard } from '../../inavbar-card';
 
 // Register the custom element
-if (!customElements.get('navbar-card')) {
-  customElements.define('navbar-card', NavbarCard);
+if (!customElements.get('inavbar-card')) {
+  customElements.define('inavbar-card', InavbarCard);
 }
 
 describe('MediaPlayer', () => {
-  let navbarCard: NavbarCard;
+  let inavbarCard: InavbarCard;
   let mediaPlayer: MediaPlayer;
   let hass: HomeAssistant;
 
@@ -80,8 +80,8 @@ describe('MediaPlayer', () => {
       user: {},
     } as unknown as HomeAssistant;
 
-    // Create navbar card with media player config
-    const config: NavbarCardConfig = {
+    // Create iNavbar card with media player config
+    const config: InavbarCardConfig = {
       media_player: {
         album_cover_background: true,
         players: [{ entity: 'media_player.test' }],
@@ -95,19 +95,21 @@ describe('MediaPlayer', () => {
       ],
     };
 
-    navbarCard = await fixture<NavbarCard>(html`<navbar-card></navbar-card>`);
-    await navbarCard.updateComplete;
+    inavbarCard = await fixture<InavbarCard>(
+      html`<inavbar-card></inavbar-card>`,
+    );
+    await inavbarCard.updateComplete;
 
-    navbarCard._hass = hass;
-    navbarCard.setConfig(config);
-    await navbarCard.updateComplete;
+    inavbarCard._hass = hass;
+    inavbarCard.setConfig(config);
+    await inavbarCard.updateComplete;
 
     // Trigger resize event to update isDesktop
     window.dispatchEvent(new Event('resize'));
-    await navbarCard.updateComplete;
+    await inavbarCard.updateComplete;
 
     // Create media player instance
-    mediaPlayer = new MediaPlayer(navbarCard);
+    mediaPlayer = new MediaPlayer(inavbarCard);
   });
 
   describe('Basic Functionality', () => {
@@ -119,13 +121,13 @@ describe('MediaPlayer', () => {
 
   describe('Visibility Logic', () => {
     it('should not show media player when no players are configured', () => {
-      const configWithoutPlayers: NavbarCardConfig = {
+      const configWithoutPlayers: InavbarCardConfig = {
         media_player: {},
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithoutPlayers);
-      const mp = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithoutPlayers);
+      const mp = new MediaPlayer(inavbarCard);
       const result = mp.isVisible();
 
       expect(result.visible).toBe(false);
@@ -159,7 +161,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should respect per-player show template', () => {
-      const configWithShow: NavbarCardConfig = {
+      const configWithShow: InavbarCardConfig = {
         media_player: {
           players: [
             {
@@ -171,8 +173,8 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithShow);
-      const mp = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithShow);
+      const mp = new MediaPlayer(inavbarCard);
 
       // Should show when playing
       hass.states['media_player.test'] = createMediaPlayerState('playing');
@@ -186,7 +188,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should respect widget-level show override', () => {
-      const configWithWidgetShow: NavbarCardConfig = {
+      const configWithWidgetShow: InavbarCardConfig = {
         media_player: {
           players: [{ entity: 'media_player.test' }],
           show: false,
@@ -194,8 +196,8 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithWidgetShow);
-      const mp = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithWidgetShow);
+      const mp = new MediaPlayer(inavbarCard);
 
       // Entity is playing but widget-level show is false
       hass.states['media_player.test'] = createMediaPlayerState('playing');
@@ -206,7 +208,7 @@ describe('MediaPlayer', () => {
 
   describe('Action Execution', () => {
     it('should execute custom tap action', async () => {
-      const configWithTapAction: NavbarCardConfig = {
+      const configWithTapAction: InavbarCardConfig = {
         media_player: {
           players: [
             {
@@ -221,10 +223,10 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithTapAction);
-      const mediaPlayerWithAction = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithTapAction);
+      const mediaPlayerWithAction = new MediaPlayer(inavbarCard);
 
-      const dispatchEventSpy = vi.spyOn(navbarCard, 'dispatchEvent');
+      const dispatchEventSpy = vi.spyOn(inavbarCard, 'dispatchEvent');
 
       // Render and simulate tap on card (eventDetection directive handles it)
       const tpl = mediaPlayerWithAction.render({ isInsideNavbar: true });
@@ -253,7 +255,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should execute default tap action when no custom action is configured', async () => {
-      const dispatchEventSpy = vi.spyOn(navbarCard, 'dispatchEvent');
+      const dispatchEventSpy = vi.spyOn(inavbarCard, 'dispatchEvent');
 
       const tpl = mediaPlayer.render({ isInsideNavbar: true });
       const container = document.createElement('div');
@@ -283,7 +285,7 @@ describe('MediaPlayer', () => {
     it('should not execute default tap action when entity is not found', async () => {
       // biome-ignore lint/performance/noDelete: Testing purposes
       delete hass.states['media_player.test'];
-      const dispatchEventSpy = vi.spyOn(navbarCard, 'dispatchEvent');
+      const dispatchEventSpy = vi.spyOn(inavbarCard, 'dispatchEvent');
 
       const tpl = mediaPlayer.render({ isInsideNavbar: true });
       const container = document.createElement('div');
@@ -402,15 +404,15 @@ describe('MediaPlayer', () => {
     });
 
     it('should use configured icon instead of album cover', async () => {
-      const configWithIcon: NavbarCardConfig = {
+      const configWithIcon: InavbarCardConfig = {
         media_player: {
           players: [{ entity: 'media_player.test', icon: 'mdi:radio' }],
         },
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithIcon);
-      const mediaPlayerWithIcon = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithIcon);
+      const mediaPlayerWithIcon = new MediaPlayer(inavbarCard);
       hass.states['media_player.test'] = createMediaPlayerState('playing', {
         entity_picture: 'https://example.com/album.jpg',
       });
@@ -431,15 +433,15 @@ describe('MediaPlayer', () => {
     });
 
     it('should use configured title instead of media_title', async () => {
-      const configWithTitle: NavbarCardConfig = {
+      const configWithTitle: InavbarCardConfig = {
         media_player: {
           players: [{ entity: 'media_player.test', title: 'Custom Title' }],
         },
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithTitle);
-      const mediaPlayerWithTitle = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithTitle);
+      const mediaPlayerWithTitle = new MediaPlayer(inavbarCard);
       const result = mediaPlayerWithTitle.render({ isInsideNavbar: true });
 
       const container = document.createElement('div');
@@ -451,7 +453,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should use configured subtitle instead of media_artist', async () => {
-      const configWithSubtitle: NavbarCardConfig = {
+      const configWithSubtitle: InavbarCardConfig = {
         media_player: {
           players: [
             { entity: 'media_player.test', subtitle: 'Custom Subtitle' },
@@ -460,8 +462,8 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithSubtitle);
-      const mediaPlayerWithSubtitle = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithSubtitle);
+      const mediaPlayerWithSubtitle = new MediaPlayer(inavbarCard);
       const result = mediaPlayerWithSubtitle.render({ isInsideNavbar: true });
 
       const container = document.createElement('div');
@@ -473,7 +475,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should process template for icon, title, and subtitle', async () => {
-      const configWithTemplates: NavbarCardConfig = {
+      const configWithTemplates: InavbarCardConfig = {
         media_player: {
           players: [
             {
@@ -487,8 +489,8 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithTemplates);
-      const mediaPlayerWithTemplates = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithTemplates);
+      const mediaPlayerWithTemplates = new MediaPlayer(inavbarCard);
       hass.states['media_player.test'] = createMediaPlayerState('playing', {
         entity_picture: 'https://example.com/album.jpg',
       });
@@ -660,7 +662,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should render album cover background when enabled', async () => {
-      const configWithBackground: NavbarCardConfig = {
+      const configWithBackground: InavbarCardConfig = {
         media_player: {
           album_cover_background: true,
           players: [{ entity: 'media_player.test' }],
@@ -668,8 +670,8 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithBackground);
-      const mediaPlayerWithBackground = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithBackground);
+      const mediaPlayerWithBackground = new MediaPlayer(inavbarCard);
       const result = mediaPlayerWithBackground.render({ isInsideNavbar: true });
 
       const container = document.createElement('div');
@@ -704,7 +706,7 @@ describe('MediaPlayer', () => {
     });
 
     it('should not render when widget show is false', async () => {
-      const configHidden: NavbarCardConfig = {
+      const configHidden: InavbarCardConfig = {
         media_player: {
           players: [{ entity: 'media_player.test' }],
           show: false,
@@ -712,7 +714,7 @@ describe('MediaPlayer', () => {
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configHidden);
+      inavbarCard.setConfig(configHidden);
 
       const result = mediaPlayer.render({ isInsideNavbar: true });
 
@@ -724,13 +726,13 @@ describe('MediaPlayer', () => {
     });
 
     it('should not render when no players are configured', async () => {
-      const configWithoutPlayers: NavbarCardConfig = {
+      const configWithoutPlayers: InavbarCardConfig = {
         media_player: {},
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithoutPlayers);
-      const mp = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithoutPlayers);
+      const mp = new MediaPlayer(inavbarCard);
       const result = mp.render({ isInsideNavbar: true });
 
       const container = document.createElement('div');
@@ -743,29 +745,29 @@ describe('MediaPlayer', () => {
 
   describe('Template Processing', () => {
     it('should process entity template', () => {
-      const configWithTemplate: NavbarCardConfig = {
+      const configWithTemplate: InavbarCardConfig = {
         media_player: {
           players: [{ entity: '[[[ return "media_player." + "test" ]]]' }],
         },
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithTemplate);
-      const mediaPlayerWithTemplate = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithTemplate);
+      const mediaPlayerWithTemplate = new MediaPlayer(inavbarCard);
       const result = mediaPlayerWithTemplate.isVisible();
       expect(result.visible).toBe(true);
     });
 
     it('should handle invalid entity template', () => {
-      const configWithInvalidTemplate: NavbarCardConfig = {
+      const configWithInvalidTemplate: InavbarCardConfig = {
         media_player: {
           players: [{ entity: '[[[ return invalid_template ]]]' }],
         },
         routes: [{ icon: 'mdi:home', label: 'Home', url: '/' }],
       };
 
-      navbarCard.setConfig(configWithInvalidTemplate);
-      const mediaPlayerWithInvalidTemplate = new MediaPlayer(navbarCard);
+      inavbarCard.setConfig(configWithInvalidTemplate);
+      const mediaPlayerWithInvalidTemplate = new MediaPlayer(inavbarCard);
       const result = mediaPlayerWithInvalidTemplate.isVisible();
       expect(result.visible).toBe(true);
       expect(result.error).toContain('Entity not found');
