@@ -50,6 +50,7 @@ window.customCards = window.customCards || [];
 window.customCards.push({
   description:
     'Liquid Glass tab bar: a floating glass capsule on mobile and a flexible desktop nav that can be placed on any side.',
+  documentationURL: 'https://sitapix.github.io/lovelace-inavbar-card/',
   name: 'iNavbar card',
   preview: true,
   type: 'inavbar-card',

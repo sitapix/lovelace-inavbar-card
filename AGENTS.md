@@ -131,7 +131,7 @@ Before committing code, ensure:
 Documentation is a Python project in `docs/` (dependencies pinned in `docs/requirements.txt`):
 
 - `bun run docs:setup` - One-time setup (creates `docs/.venv` and installs MkDocs Material)
-- `bun run docs` - Start documentation development server at http://127.0.0.1:8000/lovelace-navbar-card/ (also reachable from other devices on your network at `http://<your-ip>:8000/lovelace-inavbar-card/`)
+- `bun run docs` - Start documentation development server at http://127.0.0.1:8000/lovelace-inavbar-card/ (also reachable from other devices on your network at `http://<your-ip>:8000/lovelace-inavbar-card/`)
 - `bun run docs:build` - Build documentation site into `docs/build/` (strict: fails on broken links)
 - `bun run docs:screenshots` - Build the card and render docs screenshots as transparent 2x PNGs in headless Chrome (no Home Assistant needed):
   - `bun run docs:screenshots [shot names...]` - Shots defined in `scripts/docs-screenshots/shots.ts`
