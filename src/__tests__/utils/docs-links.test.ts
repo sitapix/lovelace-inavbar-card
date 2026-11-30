@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DOCS_LINKS, getOptionDocsLink } from '../../utils/docs-links';
 
-const BASE = 'https://joseluis9595.github.io/lovelace-navbar-card/docs';
+const BASE = 'https://sitapix.github.io/lovelace-inavbar-card/docs';
 
 describe('getOptionDocsLink', () => {
   it.each([

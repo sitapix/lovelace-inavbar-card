@@ -71,10 +71,10 @@ We follow the **GitFlow** workflow, which helps organize development and release
 
    ```bash
    git fetch upstream
-   git rebase upstream/develop
+   git rebase upstream/main
    ```
 
-3. **Open a Pull Request** against `joseluis9595:develop`. In your PR description include:
+3. **Open a Pull Request** against `sitapix:main`. In your PR description include:
 
    * **What** you’ve changed and **why**.
    * How to **test** your change locally.
@@ -161,9 +161,9 @@ To release a new version:
 
 ## 9. Getting Help
 
-* **Home Assistant Community**:
-  [inavbar-card discussion](https://community.home-assistant.io/t/navbar-card-easily-navigate-through-dashboards/)
+* **GitHub Issues**:
+  [open an issue](https://github.com/sitapix/lovelace-inavbar-card/issues)
 
 ---
 
-Thanks for helping make **lovelace-inavbar-card** better! If you have any questions, feel free to open an issue or reach out on the Home Assistant community forum.
+Thanks for helping make **lovelace-inavbar-card** better! If you have any questions, feel free to open an issue.

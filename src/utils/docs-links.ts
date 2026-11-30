@@ -1,9 +1,9 @@
-const BASE_URL = 'https://joseluis9595.github.io/lovelace-navbar-card/docs';
+const BASE_URL = 'https://sitapix.github.io/lovelace-inavbar-card/docs';
 
 export const DOCS_LINKS = {
   jsTemplate: `${BASE_URL}/advanced/js-templates`,
   styles: `${BASE_URL}/configuration/styles`,
-  template: `${BASE_URL}/advanced/navbar-templates`,
+  template: `${BASE_URL}/advanced/inavbar-templates`,
 };
 
 const PAGES: Record<string, string> = {

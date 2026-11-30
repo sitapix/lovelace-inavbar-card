@@ -118,13 +118,13 @@ routes:
 
 <div class="grid cards nc-features" markdown>
 
--   :simple-homeassistant:{ .lg } **Community forum**
+-   :material-forum:{ .lg } **Discussions**
 
     ---
 
-    Questions, ideas and showcases on the Home Assistant forum.
+    Questions, ideas and showcases on GitHub Discussions.
 
-    [:octicons-arrow-right-24: Join the thread](https://community.home-assistant.io/t/navbar-card-easily-navigate-through-dashboards/832917)
+    [:octicons-arrow-right-24: Join the discussion](https://github.com/sitapix/lovelace-inavbar-card/discussions)
 
 -   :fontawesome-brands-github:{ .lg } **GitHub**
 
@@ -132,7 +132,7 @@ routes:
 
     Report bugs, request features or contribute.
 
-    [:octicons-arrow-right-24: Repository](https://github.com/joseluis9595/lovelace-navbar-card)
+    [:octicons-arrow-right-24: Repository](https://github.com/sitapix/lovelace-inavbar-card)
 
 -   :material-glass-mug-variant:{ .lg } **Support**
 
