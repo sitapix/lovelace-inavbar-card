@@ -1,6 +1,6 @@
 {
   "name": "inavbar-card",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": "Jose Álvarez Quiroga <joseluisalvquiroga@gmail.com>",
   "repository": "git@github.com:sitapix/lovelace-inavbar-card.git",
   "license": "MIT",
@@ -16,6 +16,7 @@
     "docs": "cd docs && .venv/bin/mkdocs serve -a 0.0.0.0:8000",
     "docs:build": "cd docs && .venv/bin/mkdocs build --strict",
     "docs:setup": "cd docs && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "docs:demo": "bun scripts/docs-demo.ts",
     "docs:screenshots": "bun run build && bun scripts/docs-screenshots/index.ts"
   },
   "devDependencies": {

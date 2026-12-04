@@ -21,6 +21,7 @@ routes:
     label: Settings
   - icon: mdi:dots-horizontal
     label: More
+    detached: true
     tap_action:
       action: open-popup
     popup:

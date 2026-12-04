@@ -1,0 +1,249 @@
+<!doctype html>
+<!--
+  A live inavbar-card outside Home Assistant: the real card (inavbar-card.js)
+  with a stubbed `hass`, as in scripts/docs-screenshots/frame.html. Loaded in
+  an iframe, so the iframe is the card's viewport (the card is position: fixed
+  and picks mobile/desktop from the viewport width). Follows the docs'
+  light/dark scheme.
+  Query: ?demo=<id>, a demo in demos.json (generated, with inavbar-card.js,
+  by `bun run docs:demo`).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>iNavbar Card demo</title>
+    <style>
+      /* Home Assistant's font (@fontsource/roboto 5.3.0, latin) */
+      @font-face {
+        font-family: Roboto;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/roboto-400.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Roboto;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/roboto-500.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Roboto;
+        font-weight: 700;
+        font-display: block;
+        src: url(fonts/roboto-700.woff2) format('woff2');
+      }
+      html {
+        height: 100%;
+        font-family: Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+    <script>
+      // Icon paths, filled from demos.json
+      let MDI_PATHS = {};
+
+      // Minimal stand-ins for Home Assistant's own elements
+      customElements.define(
+        'ha-card',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({ mode: 'open' }).innerHTML = `
+              <style>:host{display:block;position:relative;box-sizing:border-box;
+              background:var(--ha-card-background,var(--card-background-color,#fff));
+              border-radius:var(--ha-card-border-radius,12px);box-shadow:var(--ha-card-box-shadow,none);
+              border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,var(--divider-color,#e0e0e0));
+              color:var(--primary-text-color)}</style><slot></slot>`;
+          }
+        },
+      );
+      customElements.define(
+        'ha-icon',
+        class extends HTMLElement {
+          static observedAttributes = ['icon'];
+          set icon(v) {
+            this._icon = v;
+            this._render();
+          }
+          get icon() {
+            return this._icon;
+          }
+          attributeChangedCallback(_n, _o, v) {
+            this.icon = v;
+          }
+          connectedCallback() {
+            this._render();
+          }
+          _render() {
+            const d = MDI_PATHS[this._icon] ?? '';
+            this.style.display = 'inline-flex';
+            this.innerHTML = `<svg viewBox="0 0 24 24" style="width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);fill:var(--icon-primary-color,currentColor);display:block"><path d="${d}"/></svg>`;
+          }
+        },
+      );
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      const id = new URLSearchParams(location.search).get('demo');
+      const cardUrl = new URL('inavbar-card.js', location.href).href;
+      const data = await (await fetch('demos.json')).json();
+      const demo = data.demos[id];
+      if (!demo) throw new Error(`unknown demo "${id}"`);
+      MDI_PATHS = data.icons;
+      const { config } = demo;
+
+      // Phones get a gesture bar inset (as the Companion app sets); other
+      // cards are kept off the edges of the frame
+      const themeFor = dark => ({
+        ...data.themes[dark ? 'dark' : 'light'],
+        ...(demo.mode === 'phone'
+          ? { '--safe-area-inset-bottom': '24px' }
+          : { '--inavbar-edge-inset': '24px' }),
+        // Home Assistant's dark card color blends into the docs' dark surface
+        ...(dark && demo.mode === 'card' && !demo.background
+          ? { '--card-background-color': data.darkStandaloneCardBackground }
+          : {}),
+      });
+      document.documentElement.style.background =
+        demo.background ??
+        (demo.mode === 'card' ? 'transparent' : 'var(--primary-background-color)');
+
+      // Routes are selected by matching the page path. Home Assistant handles
+      // the card's navigation (`hass-action` events); here the iframe's
+      // history entry is replaced instead of adding one, so the docs' back
+      // button isn't hijacked.
+      addEventListener('hass-action', event => {
+        const { action, config: actions } = event.detail;
+        const { action: type, navigation_path: path } = actions[`${action}_action`] ?? {};
+        if (type !== 'navigate' || !path) return;
+        history.replaceState(null, '', path);
+        dispatchEvent(new Event('location-changed'));
+      });
+      // The route paths don't exist: put the real URL back when leaving, so a
+      // reload or the back button doesn't restore the iframe on a 404
+      const pageUrl = location.href;
+      addEventListener('pagehide', () => history.replaceState(null, '', pageUrl));
+
+      // Entity states, with media players that react to the card's
+      // play/pause/next buttons
+      const states = structuredClone(demo.hass?.states ?? {});
+      const isPlayer = entity => entity.startsWith('media_player.');
+      const stamp = entity => {
+        const now = new Date().toISOString();
+        states[entity].last_changed = now;
+        states[entity].attributes.media_position_updated_at = now;
+      };
+      /** Current position in seconds, extrapolated while playing */
+      const position = entity => {
+        const { attributes, state } = states[entity];
+        const elapsed =
+          state === 'playing'
+            ? (Date.now() - new Date(attributes.media_position_updated_at)) / 1000
+            : 0;
+        return Math.min((attributes.media_position ?? 0) + elapsed, attributes.media_duration);
+      };
+      let track = 0;
+      const setTrack = entity => {
+        const [media_title, media_artist, media_duration, entity_picture] =
+          demo.tracks[track % demo.tracks.length];
+        Object.assign(states[entity].attributes, {
+          entity_picture,
+          media_artist,
+          media_duration,
+          media_title,
+        });
+      };
+      const nextTrack = entity => {
+        track++;
+        if (demo.tracks) setTrack(entity);
+        states[entity].attributes.media_position = 0;
+      };
+      for (const entity of Object.keys(states).filter(isPlayer)) {
+        if (demo.tracks) setTrack(entity);
+        stamp(entity);
+      }
+      const callService = (domain, service, { entity_id: entity } = {}) => {
+        if (domain !== 'media_player' || !states[entity]) return;
+        // New objects, the card compares states by identity
+        states[entity] = {
+          ...states[entity],
+          attributes: { ...states[entity].attributes, media_position: position(entity) },
+        };
+        if (service === 'media_next_track') nextTrack(entity);
+        if (service === 'media_play') states[entity].state = 'playing';
+        if (service === 'media_pause') states[entity].state = 'paused';
+        stamp(entity);
+        update();
+      };
+      // Move on when a song ends
+      setInterval(() => {
+        for (const entity of Object.keys(states).filter(isPlayer)) {
+          const { attributes, state } = states[entity];
+          if (state !== 'playing' || position(entity) < attributes.media_duration) continue;
+          states[entity] = { ...states[entity], attributes: { ...attributes } };
+          nextTrack(entity);
+          stamp(entity);
+          update();
+        }
+      }, 1000);
+
+      // The docs' color scheme (Material sets it on <body>); standalone, the
+      // system's
+      const docs = (() => {
+        try {
+          return parent !== window ? parent.document.body : null;
+        } catch {
+          return null;
+        }
+      })();
+      const systemDark = matchMedia('(prefers-color-scheme: dark)');
+      const isDark = () =>
+        docs?.hasAttribute('data-md-color-scheme')
+          ? docs.getAttribute('data-md-color-scheme') === 'slate'
+          : systemDark.matches;
+
+      let card;
+      function update() {
+        const dark = isDark();
+        // Theme variables go on the card too, its :host defaults would win
+        // over values inherited from the page
+        for (const el of [document.documentElement, card]) {
+          for (const [key, value] of Object.entries(themeFor(dark))) {
+            el.style.setProperty(key, value);
+          }
+        }
+        card.hass = {
+          callService,
+          language: 'en',
+          locale: { language: 'en' },
+          panels: {},
+          themes: { darkMode: dark },
+          user: { is_admin: true, name: 'Demo' },
+          ...demo.hass,
+          states: { ...states },
+        };
+      }
+
+      const path = demo.path ?? config.routes?.find(route => route.url)?.url;
+      if (path) history.replaceState(null, '', path);
+      await import(cardUrl);
+      await customElements.whenDefined('inavbar-card');
+      card = document.createElement('inavbar-card');
+      card.setConfig(config);
+      update();
+      document.body.append(card);
+
+      systemDark.addEventListener('change', update);
+      if (docs) {
+        new MutationObserver(update).observe(docs, {
+          attributeFilter: ['data-md-color-scheme'],
+        });
+      }
+    </script>
+  </body>
+</html>

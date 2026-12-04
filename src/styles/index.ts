@@ -748,9 +748,10 @@ const ROUTE_STYLES = css`
     padding: var(--inavbar-bar-padding) var(--inavbar-bar-end-padding);
   }
 
-  /* Vertical bars: the wider padding stays at the ends of the bar */
+  /* Vertical bars: the lens does not reach past its route, so the ends are
+     padded like the sides and the lens stays concentric with the corners */
   .inavbar-card.desktop:is(.left, .right) :is(.routes, .tint) {
-    padding: var(--inavbar-bar-end-padding) var(--inavbar-bar-padding);
+    padding: var(--inavbar-bar-padding);
   }
 
   .routes {

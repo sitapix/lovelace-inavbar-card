@@ -11,7 +11,7 @@
   --nc-glow: rgb(42 118 248 / 16%);
   --nc-glow-2: rgb(56 189 248 / 10%);
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) min(422px, 48%);
   align-items: center;
   gap: 32px;
   margin: 0 0 24px;
@@ -68,22 +68,13 @@
   margin: 8px 8px 0 0;
 }
 
-/* The phone rises from the bottom edge of the panel */
-.nc-hero__image {
+/* Live card (demo/card.html) in the bottom of a phone (.nc-phone, see
+   components.css) that rises from the bottom edge of the panel. The phone
+   is cut at the top, fade it out. */
+.nc-hero__demo {
   align-self: end;
-}
-
-.md-typeset .nc-hero__image p {
-  margin: 0;
-}
-
-/* The phone is cut at the top, fade it out */
-.nc-hero__image img {
-  display: block;
-  width: 100%;
-  margin: 0 auto;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%);
-  mask-image: linear-gradient(to bottom, transparent, #000 20%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%);
 }
 
 .md-typeset .nc-features > ul > li {

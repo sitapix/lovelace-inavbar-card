@@ -326,3 +326,57 @@
   background-color: var(--nc-link);
   color: var(--nc-bg);
 }
+
+/* ---------- Phone ---------- */
+
+/* Bottom of a phone around a live card (an iframe on demo/card.html) */
+.nc-phone {
+  --nc-phone-radius: 60px;
+  --nc-phone-rim: 4px;
+  --nc-phone-bezel: 12px;
+  box-sizing: border-box;
+  width: min(100%, 422px);
+  margin: 0 auto;
+  padding: 0 var(--nc-phone-rim) var(--nc-phone-rim);
+  border-radius: 0 0 var(--nc-phone-radius) var(--nc-phone-radius);
+  background: linear-gradient(160deg, #6d93b8, #3a5f84 45%, #2c4a69);
+  box-shadow: inset 0 0 1px 1px rgb(255 255 255 / 25%);
+}
+
+.nc-phone__screen {
+  position: relative;
+  overflow: hidden;
+  border: solid #000;
+  border-width: 0 var(--nc-phone-bezel) var(--nc-phone-bezel);
+  border-radius: 0 0 calc(var(--nc-phone-radius) - var(--nc-phone-rim))
+    calc(var(--nc-phone-radius) - var(--nc-phone-rim));
+  /* Shown until the card loads, same as the demo's background */
+  background: #fafafa;
+}
+
+[data-md-color-scheme='slate'] .nc-phone__screen {
+  background: #111;
+}
+
+.nc-phone iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}
+
+.nc-phone__home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 85%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+[data-md-color-scheme='slate'] .nc-phone__home {
+  background: rgb(255 255 255 / 85%);
+}

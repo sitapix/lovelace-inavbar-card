@@ -17,32 +17,36 @@ routes:
     url: /config/info
 styles: |-
   :host {
-    --shadow-dark: color-mix(in srgb, var(--primary-text-color) 20%, transparent);
+    --shadow-dark: rgb(0 0 0 / 22%);
     --shadow-light: color-mix(in srgb, var(--card-background-color) 85%, white 15%);
     --background-color: color-mix(
       in srgb,
       var(--card-background-color) 92%,
       var(--primary-text-color) 8%
     );
+    --inavbar-route-height: 76px;
+    --inavbar-border-radius: 24px;
   }
 
-
-  ha-card {
-    background: var(--background-color) !important;
-    backdrop-filter: blur(16px);
-    border: none !important;
-    box-shadow: none !important;
+  /* Flat, opaque bar instead of glass */
+  .glass {
+    background: var(--background-color);
   }
 
-  ha-ripple {
-    display: none !important;
+  /* The selected route is pressed in, instead of sitting on the lens */
+  .lens,
+  .tint {
+    display: none;
   }
 
-  .route {
-    padding: 5px;
+  .route-content {
+    gap: 6px;
+    clip-path: none !important;
   }
 
   .button {
+    width: 44px;
+    height: 44px;
     background: var(--background-color);
     border-radius: 12px;
     box-shadow:
@@ -51,12 +55,16 @@ styles: |-
     transition: box-shadow 0.2s ease, transform 0.2s ease;
   }
 
-  .button:hover,
+  .route[hovered] .button,
   .button:active,
   .button.active {
-    background: unset;
     box-shadow:
       inset 2px 2px 4px var(--shadow-dark),
       inset -2px -2px 4px var(--shadow-light);
     transform: translateY(1px);
+  }
+
+  .route.active {
+    color: var(--inavbar-primary-color);
+    --icon-primary-color: var(--inavbar-primary-color);
   }

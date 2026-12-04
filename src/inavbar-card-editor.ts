@@ -1713,7 +1713,7 @@ export class InavbarCardEditor extends LitElement {
                       placeholder:
                         DEFAULT_NAVBAR_CONFIG.layout?.auto_padding?.[
                           option
-                        ]?.toString(),
+                        ]?.toString() ?? 'Auto',
                       suffix: 'px',
                       type: 'number',
                     })}

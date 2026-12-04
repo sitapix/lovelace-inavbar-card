@@ -38,7 +38,7 @@ Click any example to preview it and copy its YAML configuration.
 
 [![iOS glass effect](../img/examples/ios-glassmorphism-style.png#only-light){ loading=lazy }![iOS glass effect](../img/examples/ios-glassmorphism-style_dark.png#only-dark){ loading=lazy }<span class="nc-card__title">iOS glass effect</span><span class="nc-card__desc">Clearer Liquid Glass, tuned with CSS variables</span>](#ios-glass-effect){ .nc-card }
 
-[![Neumorphic style](../img/examples/neumorphic-style.gif){ loading=lazy }<span class="nc-card__title">Neumorphic style</span><span class="nc-card__desc">Navigation bar with a neumorphic style</span>](#neumorphic-style){ .nc-card }
+[![Neumorphic style](../img/examples/neumorphic-style.png#only-light){ loading=lazy }![Neumorphic style](../img/examples/neumorphic-style_dark.png#only-dark){ loading=lazy }<span class="nc-card__title">Neumorphic style</span><span class="nc-card__desc">Navigation bar with a neumorphic style</span>](#neumorphic-style){ .nc-card }
 
 [![Label on the selected route](../img/examples/label-on-selected-route.png#only-light){ loading=lazy }![Label on the selected route](../img/examples/label-on-selected-route_dark.png#only-dark){ loading=lazy }<span class="nc-card__title">Label on the selected route</span><span class="nc-card__desc">Icon-only routes on mobile, with the label shown next to the selected icon</span>](#label-on-selected-route){ .nc-card }
 
@@ -54,15 +54,15 @@ Click any example to preview it and copy its YAML configuration.
 
 </div>
 
-<!-- Example details: hidden, opened in a panel by javascripts/examples.js -->
+<!-- Example details: hidden, opened in a panel by javascripts/examples.js,
+     which fills .nc-example__demo with the live card (demo/card.html) -->
 
 <div class="nc-example" id="basic-example" markdown>
 <p class="nc-example__title">Basic Example</p>
 
 A simple navigation bar with the most common routes and options, and one useful popup menu
 
-![Basic Example](../img/examples/basic-example.png#only-light){ loading=lazy .nc-example__image }
-![Basic Example](../img/examples/basic-example_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/basic-example.yaml"
@@ -75,8 +75,7 @@ A simple navigation bar with the most common routes and options, and one useful 
 
 Navigation bar with a "settings" route only displayed for the user "jose"
 
-![Display route only for a given user](../img/examples/display-route-only-for-a-given-user.png#only-light){ loading=lazy .nc-example__image }
-![Display route only for a given user](../img/examples/display-route-only-for-a-given-user_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/display-route-only-for-a-given-user.yaml"
@@ -89,8 +88,7 @@ Navigation bar with a "settings" route only displayed for the user "jose"
 
 Navigation bar with a route with no `url` property, so we'll manually choose when it should be selected
 
-![Manually control when a route is selected](../img/examples/manually-control-when-a-route-is-selected.png#only-light){ loading=lazy .nc-example__image }
-![Manually control when a route is selected](../img/examples/manually-control-when-a-route-is-selected_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/manually-control-when-a-route-is-selected.yaml"
@@ -103,8 +101,7 @@ Navigation bar with a route with no `url` property, so we'll manually choose whe
 
 Navigation bar with a "more" route with the current user's image rounded
 
-![Route with rounded user's image](../img/examples/route-with-rounded-user-image.png#only-light){ loading=lazy .nc-example__image }
-![Route with rounded user's image](../img/examples/route-with-rounded-user-image_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/route-with-rounded-users-image.yaml"
@@ -117,8 +114,7 @@ Navigation bar with a "more" route with the current user's image rounded
 
 Navigation bar with a badge showing the number of lights that are currently on
 
-![Badge with number of lights on](../img/examples/lights-on-badge.png#only-light){ loading=lazy .nc-example__image }
-![Badge with number of lights on](../img/examples/lights-on-badge_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/badge-with-number-of-lights-on.yaml"
@@ -131,8 +127,7 @@ Navigation bar with a badge showing the number of lights that are currently on
 
 Navigation bar with a custom red primary color
 
-![Custom Primary Color](../img/examples/custom-primary-color.png#only-light){ loading=lazy .nc-example__image }
-![Custom Primary Color](../img/examples/custom-primary-color_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/custom-primary-color.yaml"
@@ -145,8 +140,7 @@ Navigation bar with a custom red primary color
 
 Navigation bar with a black background
 
-![Custom Background Color](../img/examples/custom-background-color.png#only-light){ loading=lazy .nc-example__image }
-![Custom Background Color](../img/examples/custom-background-color_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/custom-background-color.yaml"
@@ -159,8 +153,7 @@ Navigation bar with a black background
 
 Navigation bar with a custom different selected color for each route
 
-![Custom Selected Color](../img/examples/route-selected-colors.png#only-light){ loading=lazy .nc-example__image }
-![Custom Selected Color](../img/examples/route-selected-colors_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/custom-selected-color.yaml"
@@ -173,8 +166,7 @@ Navigation bar with a custom different selected color for each route
 
 Navigation bar with no rounded corners only in desktop mode
 
-![Desktop specific styles](../img/examples/desktop-specific-styles.png#only-light){ loading=lazy .nc-example__image }
-![Desktop specific styles](../img/examples/desktop-specific-styles_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/desktop-specific-styles.yaml"
@@ -187,8 +179,7 @@ Navigation bar with no rounded corners only in desktop mode
 
 The bar is Liquid Glass out of the box. This example makes it clearer and blurrier with CSS variables
 
-![iOS glass effect](../img/examples/ios-glassmorphism-style.png#only-light){ loading=lazy .nc-example__image }
-![iOS glass effect](../img/examples/ios-glassmorphism-style_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/ios-glass-effect.yaml"
@@ -201,7 +192,7 @@ The bar is Liquid Glass out of the box. This example makes it clearer and blurri
 
 Navigation bar with a neumorphic style
 
-![Neumorphic style](../img/examples/neumorphic-style.gif){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/neumorphic-style.yaml"
@@ -214,8 +205,7 @@ Navigation bar with a neumorphic style
 
 Icon-only routes on mobile, with the label shown next to the selected icon
 
-![Label on the selected route](../img/examples/label-on-selected-route.png#only-light){ loading=lazy .nc-example__image }
-![Label on the selected route](../img/examples/label-on-selected-route_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/label-on-selected-route.yaml"
@@ -228,8 +218,7 @@ Icon-only routes on mobile, with the label shown next to the selected icon
 
 Navigation bar with a media player displayed only on desktop, placed at the bottom right
 
-![Media player displayed only on desktop](../img/examples/media-player-desktop.png#only-light){ loading=lazy .nc-example__image }
-![Media player displayed only on desktop](../img/examples/media-player-desktop_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/media-player-displayed-only-on-desktop.yaml"
@@ -242,8 +231,7 @@ Navigation bar with a media player displayed only on desktop, placed at the bott
 
 Display media player only when it is playing or it's been paused for less than 5 minutes using the "show" property
 
-![Control when the media player is displayed](../img/examples/media-player-5-mins.png#only-light){ loading=lazy .nc-example__image }
-![Control when the media player is displayed](../img/examples/media-player-5-mins_dark.png#only-dark){ loading=lazy .nc-example__image }
+<div class="nc-example__demo"></div>
 
 ```yaml
 --8<-- "examples/control-when-the-media-player-is-displayed.yaml"

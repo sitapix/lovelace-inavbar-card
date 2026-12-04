@@ -213,12 +213,11 @@ export const DEFAULT_NAVBAR_CONFIG = {
     url: false,
   },
   layout: {
+    // desktop_px and mobile_px have no default: the bar is measured instead
     auto_padding: {
-      desktop_px: 100,
       enabled: true,
       media_player_px: 100,
-      mobile_px: 100,
-    },
+    } as AutoPaddingConfig,
     reflect_child_state: false,
   },
   media_player: {
