@@ -300,6 +300,83 @@ describe('Liquid lens', () => {
     expect(lensRect()).toMatchObject({ x: 99.69, y: 4 });
   });
 
+  /** With motion: the springs run on fake frames */
+  const withMotion = () => {
+    vi.mocked(window.matchMedia).mockImplementation(
+      (media: string) =>
+        ({
+          addEventListener: () => {},
+          matches: false,
+          media,
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
+    );
+    vi.useFakeTimers({
+      toFake: [
+        'requestAnimationFrame',
+        'cancelAnimationFrame',
+        'performance',
+        'setTimeout',
+        'clearTimeout',
+        'Date',
+      ],
+    });
+  };
+  /** Largest scale the bar itself reaches while a route is pressed */
+  const barSwell = (item: HTMLElement, pointerType: string) => {
+    const bar = card.shadowRoot?.querySelector<HTMLElement>('.inavbar-card');
+    Object.defineProperty(MouseEvent.prototype, 'pointerType', {
+      configurable: true,
+      get: () => pointerType,
+    });
+    pointer(item, 'pointerdown', 150);
+    let largest = 1;
+    for (let frame = 0; frame < 20; frame++) {
+      vi.advanceTimersByTime(16);
+      const scale = /scale\(([\d.]+)/.exec(bar?.style.transform ?? '')?.[1];
+      largest = Math.max(largest, Number.parseFloat(scale ?? '1'));
+    }
+    pointer(item, 'pointerup', 150);
+    Object.defineProperty(MouseEvent.prototype, 'pointerType', {
+      configurable: true,
+      get: () => undefined,
+    });
+    return largest;
+  };
+
+  it('swells the bar under a finger, not under a mouse click', async () => {
+    const { items } = layOut(card);
+    await sync();
+    withMotion();
+
+    expect(barSwell(items[1], 'touch')).toBeGreaterThan(1.03);
+    vi.advanceTimersByTime(2000);
+    expect(barSwell(items[1], 'mouse')).toBe(1);
+  });
+
+  it('swells into its held size without a jump when a touch is held', async () => {
+    const { items } = layOut(card);
+    await sync();
+
+    withMotion();
+
+    // Held on another route: the lens travels there, then stays lifted
+    pointer(items[0], 'pointerdown', 50);
+    let previous = lensRect().h;
+    let largestStep = 0;
+    for (let frame = 0; frame < 60; frame++) {
+      vi.advanceTimersByTime(16);
+      const { h } = lensRect();
+      largestStep = Math.max(largestStep, Math.abs(h - previous));
+      previous = h;
+    }
+
+    // It ends as tall as a held lens, having grown there gradually
+    expect(previous).toBeGreaterThan(ROUTE_HEIGHT + 14);
+    expect(largestStep).toBeLessThan(3);
+    pointer(items[0], 'pointerup', 50);
+  });
+
   describe('hover', () => {
     const move = (target: HTMLElement, clientX: number) => {
       const event = new MouseEvent('pointermove', { bubbles: true, clientX });

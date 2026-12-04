@@ -182,7 +182,7 @@ The glass falls back to an almost opaque surface when the browser does not suppo
 | --------------------------- | ---------------------------------- | ---------------------------------------------------------------- |
 | `--inavbar-border-radius`    | 999px (capsule)                    | Border radius of the bar. The media player is capped at 30px     |
 | `--inavbar-bar-padding`      | 4px                                | Space between the sides of the bar and the routes                |
-| `--inavbar-bar-end-padding`  | 12px                               | Space between the ends of the bar and the first and last routes  |
+| `--inavbar-bar-end-padding`  | 12px                               | Space between the ends of a horizontal bar and the first and last routes |
 | `--inavbar-route-height`     | 54px                               | Height of each route, and of the lens                            |
 | `--inavbar-route-width`      | 76px                               | Minimum width of each route on desktop                           |
 | `--inavbar-route-icon-size`  | 27px                                | Size in pixels for each `.icon` element                          |

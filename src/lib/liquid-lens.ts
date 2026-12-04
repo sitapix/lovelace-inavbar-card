@@ -146,7 +146,13 @@ let handoff: {
   target: LensState;
   velocity: LensState;
   stretch: { direction: number; glass: boolean; size: number; speed: number };
-  trip: { active: boolean; fromEnd: boolean; liftUntil: number };
+  trip: {
+    active: boolean;
+    fromEnd: boolean;
+    liftUntil: number;
+    mix: number;
+    mixV: number;
+  };
   /** Time of the last frame the springs were run for, 0 when at rest */
   frame: number;
   leadingLift: number;
@@ -247,6 +253,8 @@ export class LiquidLens {
   private _frame?: number;
   /** Swell (0 to 1) and shift (px) of the bar, and their velocities */
   private _pressedAt = 0;
+  /** Only a finger or a pen moves the bar itself: a mouse click does not */
+  private _touching = false;
   private _bar = { lean: 0, leanV: 0, swell: 0, swellV: 0 };
   private _lastFrameTime = 0;
   private _liftedAt = 0;
@@ -254,7 +262,18 @@ export class LiquidLens {
   /** Stretch of the lens, its speed, and the direction it last travelled in */
   private _stretch = { direction: 1, glass: false, size: 0, speed: 0 };
   /** Whether the lens is on a trip, and until when that keeps it lifted */
-  private _trip = { active: false, fromEnd: false, liftUntil: 0 };
+  /**
+   * `mix` is how much of the growth of the lens is that of a trip, the rest
+   * being that of a held lens: it eases from one to the other, so a lens held
+   * where it lands swells into its held size
+   */
+  private _trip = {
+    active: false,
+    fromEnd: false,
+    liftUntil: 0,
+    mix: 0,
+    mixV: 0,
+  };
   private _resumeFrom = 0;
   /** Lift of the leading side of the lens: it comes down later */
   private _leadingLift = 0;
@@ -473,10 +492,14 @@ export class LiquidLens {
     const from = this._target[main];
     const fromEnd =
       from <= END_REACH || from + this._target[size] >= bar - END_REACH;
+    // A lens at rest has no size to ease from: it leaves as one on a trip
+    const lifted = Math.abs(this._current.lift) > 0.02;
     this._trip = {
       active: true,
       fromEnd,
       liftUntil: performance.now() + TRIP_LIFT_MS,
+      mix: lifted ? this._trip.mix : 1,
+      mixV: lifted ? this._trip.mixV : 0,
     };
   }
 
@@ -569,6 +592,7 @@ export class LiquidLens {
     };
     this._setPressed(true);
     this._pressedAt = performance.now();
+    this._touching = ev.pointerType !== 'mouse';
 
     const rect = rectOf(route);
     if (!this._visible) {
@@ -839,6 +863,10 @@ export class LiquidLens {
       const now = performance.now();
       const trip = this._trip;
       if (this._pointer && now - this._pressedAt > HOLD_MS) trip.active = false;
+      const mix = trip.active ? 1 : 0;
+      trip.mixV +=
+        (-LIFT_STIFFNESS * (trip.mix - mix) - LIFT_DAMPING * trip.mixV) * dt;
+      trip.mix += trip.mixV * dt;
       for (const key of KEYS) {
         const lift = key === 'lift';
         const stiffness = !lift
@@ -884,11 +912,13 @@ export class LiquidLens {
 
       const bar = this._bar;
       const swell =
-        this._pointer || performance.now() - this._pressedAt < BAR_MIN_PRESS_MS
+        this._touching &&
+        (this._pointer ||
+          performance.now() - this._pressedAt < BAR_MIN_PRESS_MS)
           ? 1
           : 0;
       const lean = clamp(
-        this._dragDistance() * BAR_FOLLOW,
+        (this._touching ? this._dragDistance() : 0) * BAR_FOLLOW,
         -BAR_MAX_FOLLOW,
         BAR_MAX_FOLLOW,
       );
@@ -1027,22 +1057,24 @@ export class LiquidLens {
       ? clamp(this._stretch.size / STRETCH_GLASS, 0, 1)
       : 0;
     const glass = Math.max(clamp(lift, 0, 1), stretched);
-    const tall = Math.max(
-      clamp(lift, 0, this._trip.active ? 1 : 1.2),
-      stretched,
-    );
+    // Sizes of a lens on a trip and of a held one, blended as it turns from
+    // one into the other
+    const mix = this._trip.mix;
+    const blend = (held: number, trip: number) => held + (trip - held) * mix;
+    const tall = Math.max(clamp(lift, 0, blend(1.2, 1)), stretched);
 
     let { x, y, w, h } = this._current;
     // Along the bar a lens on a trip grows more behind than ahead of itself
     const forward = this._stretch.direction > 0;
-    const leading =
-      (this._trip.active ? this._leadingLift : lift) *
-      (this._trip.active
-        ? TRIP_GROW_LEADING * (this._trip.fromEnd ? END_GROW : 1)
-        : GROW_MAIN);
-    const behind = lift * (this._trip.active ? TRIP_GROW_TRAILING : GROW_MAIN);
+    const leading = blend(
+      lift * GROW_MAIN,
+      this._leadingLift *
+        TRIP_GROW_LEADING *
+        (this._trip.fromEnd ? END_GROW : 1),
+    );
+    const behind = lift * blend(GROW_MAIN, TRIP_GROW_TRAILING);
     const before = forward ? behind : leading;
-    const across = tall * (this._trip.active ? TRIP_GROW_CROSS : GROW_CROSS);
+    const across = tall * blend(GROW_CROSS, TRIP_GROW_CROSS);
     if (horizontal) {
       x -= before;
       w += leading + behind;
