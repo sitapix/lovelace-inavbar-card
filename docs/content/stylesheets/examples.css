@@ -124,10 +124,36 @@
   color: var(--nc-muted);
 }
 
-.nc-panel .nc-example__image {
-  display: block;
-  margin: 8px auto 4px;
+/* Live card of the example, added by examples.js while the panel is open */
+.nc-example__demo {
+  margin: 8px 0 4px;
+  overflow: hidden;
   border-radius: var(--nc-radius-sm);
+  background: var(--nc-shot-bg);
+}
+
+.nc-example__demo iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+}
+
+/* A whole dashboard, to show where the card's parts go */
+.nc-example__demo--screen iframe {
+  height: 420px;
+}
+
+/* The phone is cut at the top, fade it out */
+.nc-example__demo--phone {
+  padding-top: 16px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  background: none;
+}
+
+.nc-example__demo--phone iframe {
+  height: 320px;
 }
 
 .md-typeset .nc-author {

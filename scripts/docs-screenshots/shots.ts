@@ -45,6 +45,8 @@ export type Annotation = {
 };
 
 export type Shot = {
+  /** docs/examples/<id>.yaml this shot renders, also its live demo's id */
+  id?: string;
   /** Unique name, can be passed on the command line to only render this shot */
   name: string;
   /** Output path, relative to the repository root (dark: `<out>_dark.png`) */
@@ -130,7 +132,7 @@ const popupLabels = (backgrounds: boolean): Panel => ({
  * Generated album cover (no real artwork). Parentheses are encoded too, the
  * card puts the picture in an unquoted CSS url().
  */
-const albumCover = (from: string, to: string) =>
+export const albumCover = (from: string, to: string) =>
   `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6"/></svg>`,
   ).replace(/\(/g, '%28').replace(/\)/g, '%29')}`;
@@ -166,7 +168,7 @@ const kitchen = mediaPlayer(
 );
 
 /** Config of an example in docs/examples/, the same file the Examples page shows */
-const example = (id: string): Record<string, any> => {
+export const example = (id: string): Record<string, any> => {
   const config = Bun.YAML.parse(
     readFileSync(join(import.meta.dir, `../../docs/examples/${id}.yaml`), 'utf8'),
   ) as Record<string, any>;
@@ -191,13 +193,15 @@ const testPlayer = {
 };
 
 /** Shots for the Examples gallery, rendered from docs/examples/*.yaml */
-const exampleShots: Shot[] = [
+export const exampleShots: Shot[] = [
   {
+    id: 'basic-example',
     name: 'basic-example',
     panels: [{ config: example('basic-example') }],
     phone: true,
   },
   {
+    id: 'display-route-only-for-a-given-user',
     name: 'display-route-only-for-a-given-user',
     panels: [
       {
@@ -207,6 +211,7 @@ const exampleShots: Shot[] = [
     ],
   },
   {
+    id: 'manually-control-when-a-route-is-selected',
     name: 'manually-control-when-a-route-is-selected',
     panels: [
       {
@@ -216,6 +221,7 @@ const exampleShots: Shot[] = [
     ],
   },
   {
+    id: 'route-with-rounded-users-image',
     name: 'route-with-rounded-user-image',
     panels: [
       {
@@ -233,6 +239,7 @@ const exampleShots: Shot[] = [
     ],
   },
   {
+    id: 'badge-with-number-of-lights-on',
     name: 'lights-on-badge',
     panels: [
       {
@@ -251,22 +258,38 @@ const exampleShots: Shot[] = [
     ],
   },
   {
+    id: 'custom-primary-color',
     name: 'custom-primary-color',
     panels: [{ config: example('custom-primary-color') }],
   },
   {
+    id: 'custom-background-color',
     name: 'custom-background-color',
     panels: [{ config: example('custom-background-color') }],
   },
   {
+    id: 'custom-selected-color',
     name: 'route-selected-colors',
     panels: [{ config: example('custom-selected-color') }],
   },
   {
+    id: 'desktop-specific-styles',
     name: 'desktop-specific-styles',
     panels: [{ config: example('desktop-specific-styles') }],
   },
   {
+    id: 'neumorphic-style',
+    name: 'neumorphic-style',
+    panels: [
+      {
+        config: example('neumorphic-style'),
+        // Shows a selected (pressed in) button between raised ones
+        path: '/config/automation/dashboard',
+      },
+    ],
+  },
+  {
+    id: 'label-on-selected-route',
     name: 'label-on-selected-route',
     panels: [
       {
@@ -280,11 +303,13 @@ const exampleShots: Shot[] = [
   {
     // The blur needs something colorful behind the card
     background: 'linear-gradient(120deg, #5ee7df, #b490ca 60%, #f8a5c2)',
+    id: 'ios-glass-effect',
     name: 'ios-glassmorphism-style',
     panels: [{ config: example('ios-glass-effect') }],
   },
   {
     fullscreen: true,
+    id: 'media-player-displayed-only-on-desktop',
     name: 'media-player-desktop',
     panels: [
       {
@@ -295,6 +320,7 @@ const exampleShots: Shot[] = [
     viewport: { height: 540, width: 960 },
   },
   {
+    id: 'control-when-the-media-player-is-displayed',
     name: 'media-player-5-mins',
     panels: [
       {

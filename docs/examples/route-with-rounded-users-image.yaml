@@ -17,6 +17,7 @@ routes:
         return hass.states["person.jose"].attributes.entity_picture
       ]]]
     label: More
+    detached: true
     tap_action:
       action: open-popup
     popup:

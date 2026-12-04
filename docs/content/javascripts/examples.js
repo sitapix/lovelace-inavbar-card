@@ -1,7 +1,33 @@
 // Examples gallery: clicking a card (or opening a #slug link) shows that
 // example's hidden `.nc-example` block in a panel. The block is moved into the
 // panel and back, so Material's copy button keeps working on the same node.
+// While open, its `.nc-example__demo` holds the live card: an iframe on
+// demo/card.html (an iframe reloads when moved, so it is added once there).
 (() => {
+  const DEMO_URL = new URL('../demo/', document.currentScript.src);
+  let demos;
+
+  /** Shows the live card of an example, in a phone for mobile ones */
+  const mountDemo = async el => {
+    const slot = el.querySelector('.nc-example__demo');
+    if (!slot) return;
+    demos ??= fetch(new URL('demos.json', DEMO_URL)).then(res => res.json());
+    const mode = (await demos).demos[el.id]?.mode;
+    if (!mode || current !== el) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = new URL(`card.html?demo=${encodeURIComponent(el.id)}`, DEMO_URL);
+    iframe.title = 'Live example, try it';
+    slot.className = `nc-example__demo nc-example__demo--${mode}`;
+    if (mode === 'phone') {
+      slot.innerHTML =
+        '<div class="nc-phone"><div class="nc-phone__screen">' +
+        '<div class="nc-phone__home"></div></div></div>';
+      slot.querySelector('.nc-phone__screen').prepend(iframe);
+    } else {
+      slot.replaceChildren(iframe);
+    }
+  };
+
   let overlay;
   let current;
   let placeholder;
@@ -40,6 +66,7 @@
     o.hidden = false;
     document.documentElement.classList.add('nc-overlay-open');
     o.querySelector('.nc-panel').focus();
+    mountDemo(el);
     if (location.hash !== `#${id}`) {
       if (push) history.pushState(null, '', `#${id}`);
       else history.replaceState(null, '', `#${id}`);
@@ -50,6 +77,7 @@
 
   const close = (updateUrl = true) => {
     if (!current) return;
+    current.querySelector('.nc-example__demo')?.replaceChildren();
     // If Material swapped the page meanwhile, it already holds a fresh copy
     if (placeholder?.isConnected) placeholder.replaceWith(current);
     else current.remove();

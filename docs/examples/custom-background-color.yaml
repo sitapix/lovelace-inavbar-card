@@ -16,6 +16,7 @@ routes:
     label: More
     url: /config/info
 styles: |
-  .inavbar-card {
-    background-color: black;
+  .navbar {
+    --inavbar-glass-tint: black;
+    --inavbar-text-color: white;
   }

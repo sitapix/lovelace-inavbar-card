@@ -148,7 +148,9 @@
         const shadow = card.shadowRoot;
         if (!shadow.querySelector('.inavbar-card')) return null;
         const rects = [
-          ...shadow.querySelectorAll('.inavbar-card, .inavbar-card *, .navbar-popup *, .media-player'),
+          ...shadow.querySelectorAll(
+            '.inavbar-card, .inavbar-card *, .detached-route, .navbar-popup *, .media-player',
+          ),
         ]
           .map(el => el.getBoundingClientRect())
           .filter(r => r.width && r.height);

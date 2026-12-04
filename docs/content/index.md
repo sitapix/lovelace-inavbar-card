@@ -20,11 +20,13 @@ Inspired by [Adaptive Mushroom](https://community.home-assistant.io/t/adaptive-m
 
 </div>
 
-<div class="nc-hero__image" markdown>
-
-![iNavbar Card on a phone](img/home/inavbar-card_home.png#only-light){ width="470" }
-![iNavbar Card on a phone](img/home/inavbar-card_home_dark.png#only-dark){ width="470" }
-
+<div class="nc-hero__demo">
+  <div class="nc-phone">
+    <div class="nc-phone__screen">
+      <iframe src="demo/card.html?demo=hero" title="Live iNavbar Card demo, try it" loading="lazy"></iframe>
+      <div class="nc-phone__home"></div>
+    </div>
+  </div>
 </div>
 
 </div>
