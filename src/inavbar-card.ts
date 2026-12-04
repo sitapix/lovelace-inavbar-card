@@ -457,10 +457,11 @@ export class InavbarCard extends LitElement {
     const bar = this.shadowRoot?.querySelector<HTMLElement>('.navbar-row');
     if (!bar) return 0;
 
+    // Compared as strings: with every DesktopPosition member inlined in this
+    // file, `bun build --minify` (1.3.9) drops the enum that
+    // `desktopPosition` still needs as an object, breaking the docs demos
     const vertical =
-      this.isDesktop &&
-      (this.desktopPosition === DesktopPosition.left ||
-        this.desktopPosition === DesktopPosition.right);
+      this.isDesktop && ['left', 'right'].includes(this.desktopPosition);
     const size = vertical ? bar.offsetWidth : bar.offsetHeight;
     if (!size) return 0;
 
