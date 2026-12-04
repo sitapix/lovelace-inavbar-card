@@ -76,6 +76,47 @@ describe('Dashboard padding', () => {
       expect(getStyle()?.textContent).toContain('height: 100px'); // mobile
     });
 
+    it('should reserve the measured space of the bar when not configured', () => {
+      setDashboardPadding(
+        card,
+        config({}, { position: DesktopPosition.left }),
+        null,
+        { desktop: 94 },
+      );
+
+      expect(getStyle()?.textContent).toContain('padding-left: 94px');
+      // Mobile was not measured, so it keeps the fallback
+      expect(getStyle()?.textContent).toContain('height: 100px');
+    });
+
+    it('should follow the bar to another side without a new padding', () => {
+      setDashboardPadding(
+        card,
+        config({}, { position: DesktopPosition.bottom }),
+        null,
+        { desktop: 94 },
+      );
+
+      expect(getStyle()?.textContent).not.toContain('padding-left');
+      expect(getStyle()?.textContent).toContain('height: 94px');
+    });
+
+    it('should prefer a configured padding over the measured space', () => {
+      setDashboardPadding(
+        card,
+        config({ desktop_px: 120, mobile_px: 0 }),
+        null,
+        {
+          desktop: 94,
+          mobile: 70,
+        },
+      );
+
+      expect(getStyle()?.textContent).toContain('height: 120px');
+      expect(getStyle()?.textContent).not.toContain('height: 94px');
+      expect(getStyle()?.textContent).not.toContain('height: 70px');
+    });
+
     it('should not add styles when auto padding is disabled', () => {
       setDashboardPadding(card, config({ enabled: false }), null);
 

@@ -90,6 +90,13 @@ export class InavbarCard extends LitElement {
   /** Whether the navbar is hidden for the current mode (computed on each update) */
   private _isHidden = false;
 
+  /** Space the rendered bar takes from its screen edge, for dashboard padding */
+  private _barSpace = 0;
+
+  /** Re-measures the bar when its size changes */
+  private _barObserver?: ResizeObserver;
+  private _observedBar?: Element;
+
   /** Configuration as given by HA, before merging its template */
   private _rawConfig?: InavbarCardConfig;
 
@@ -175,6 +182,9 @@ export class InavbarCard extends LitElement {
 
     this._unsubscribeSharedTemplates?.();
     this._unwatchDesktop();
+    this._barObserver?.disconnect();
+    this._barObserver = undefined;
+    this._observedBar = undefined;
     removeDashboardPadding(this);
 
     // Force popup closure without animation to prevent memory leaks
@@ -252,6 +262,10 @@ export class InavbarCard extends LitElement {
 
   protected updated(changedProperties: PropertyValues): void {
     super.updated(changedProperties);
+    this._watchBarSize();
+    if (changedProperties.has('config') || changedProperties.has('isDesktop')) {
+      this._barSpace = this._measureBarSpace();
+    }
     this._applyDashboardPadding();
     this._lens.sync();
 
@@ -412,8 +426,55 @@ export class InavbarCard extends LitElement {
     if (this._isHidden || this.isInEditMode) {
       removeDashboardPadding(this);
     } else {
-      setDashboardPadding(this, this.config, this._mediaPlayerPosition);
+      setDashboardPadding(this, this.config, this._mediaPlayerPosition, {
+        [this.isDesktop ? 'desktop' : 'mobile']: this._barSpace,
+      });
     }
+  }
+
+  /** Follow the size of the bar, so the dashboard padding keeps matching it */
+  private _watchBarSize(): void {
+    const bar = this.shadowRoot?.querySelector('.navbar-row') ?? undefined;
+    if (bar === this._observedBar) return;
+
+    this._observedBar = bar;
+    this._barObserver?.disconnect();
+    if (!bar || typeof ResizeObserver === 'undefined') return;
+
+    this._barObserver ??= new ResizeObserver(() => {
+      this._barSpace = this._measureBarSpace();
+      this._applyDashboardPadding();
+    });
+    this._barObserver.observe(bar);
+  }
+
+  /**
+   * Space in px the bar takes from the screen edge it sits on: its own size
+   * plus the gap to the edge, repeated on the dashboard side. 0 when the bar
+   * is not rendered.
+   */
+  private _measureBarSpace(): number {
+    const bar = this.shadowRoot?.querySelector<HTMLElement>('.navbar-row');
+    if (!bar) return 0;
+
+    const vertical =
+      this.isDesktop &&
+      (this.desktopPosition === DesktopPosition.left ||
+        this.desktopPosition === DesktopPosition.right);
+    const size = vertical ? bar.offsetWidth : bar.offsetHeight;
+    if (!size) return 0;
+
+    let gap: number;
+    if (!this.isDesktop) {
+      gap = window.innerHeight - bar.getBoundingClientRect().bottom;
+    } else if (this.config?.desktop?.mode === 'docked') {
+      gap = 0;
+    } else {
+      gap = Number.parseFloat(
+        getComputedStyle(bar).getPropertyValue('--inavbar-edge-inset'),
+      );
+    }
+    return Math.round(size + Math.max(0, gap || 0) * 2);
   }
 
   /** Determine if navbar should be hidden */

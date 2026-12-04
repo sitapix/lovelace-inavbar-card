@@ -17,6 +17,15 @@ import { findHuiRoot } from './dom';
 
 const DASHBOARD_PADDING_STYLE_ID = 'inavbar-card-forced-padding-styles';
 
+/** Padding in px reserved for a bar that is neither configured nor measured */
+const FALLBACK_PADDING_PX = 100;
+
+/**
+ * Space in px the rendered bar takes from its screen edge, gaps included.
+ * Only the mode the card is currently in can be measured.
+ */
+export type MeasuredBarSpace = { desktop?: number; mobile?: number };
+
 /** Padding in px a card reserves on each side of the dashboard */
 type CardPadding = {
   minWidth: number;
@@ -38,8 +47,9 @@ export const setDashboardPadding = (
   card: HTMLElement,
   config: InavbarCardConfig | undefined,
   mediaPlayerPosition: WidgetPosition | null,
+  measured: MeasuredBarSpace = {},
 ) => {
-  const padding = getCardPadding(config, mediaPlayerPosition);
+  const padding = getCardPadding(config, mediaPlayerPosition, measured);
   if (
     JSON.stringify(padding) === JSON.stringify(sharedCardPaddings.get(card))
   ) {
@@ -72,6 +82,7 @@ export const removeDashboardPadding = (card: HTMLElement) => {
 const getCardPadding = (
   config: InavbarCardConfig | undefined,
   mediaPlayerPosition: WidgetPosition | null,
+  measured: MeasuredBarSpace,
 ): CardPadding | undefined => {
   const autoPadding = {
     ...DEFAULT_NAVBAR_CONFIG.layout?.auto_padding,
@@ -79,7 +90,12 @@ const getCardPadding = (
   };
   if (!autoPadding.enabled) return undefined;
 
-  const { desktop_px = 0, mobile_px = 0, media_player_px = 0 } = autoPadding;
+  // A configured padding wins, otherwise the bar reserves the space it takes
+  const {
+    desktop_px = measured.desktop || FALLBACK_PADDING_PX,
+    mobile_px = measured.mobile || FALLBACK_PADDING_PX,
+    media_player_px = 0,
+  } = autoPadding;
   const padding: CardPadding = {
     bottom: 0,
     left: 0,

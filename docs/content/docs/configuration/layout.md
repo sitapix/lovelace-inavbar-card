@@ -16,9 +16,15 @@ Automatically adds padding to your Home Assistant dashboard to prevent cards and
 | Name              | Type    | Default | Description                                                                                                     |
 | ----------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------------- |
 | `enabled`         | boolean | `true`  | Whether to automatically add padding to prevent overlaps                                                        |
-| `desktop_px`      | number  | `100`   | Padding in pixels for desktop mode, applied to the side set in `desktop.position`                              |
-| `mobile_px`       | number  | `100`   | Padding in pixels for mobile mode, applied to the bottom of the view                                           |
+| `desktop_px`      | number  | auto    | Padding in pixels for desktop mode, applied to the side set in `desktop.position`. Leave it out to fit the navbar |
+| `mobile_px`       | number  | auto    | Padding in pixels for mobile mode, applied to the bottom of the view. Leave it out to fit the navbar           |
 | `media_player_px` | number  | `100`   | Extra padding reserved when the media player widget is visible (added to desktop top/bottom and mobile bottom) |
+
+### Automatic size
+
+You do not need to set `desktop_px` or `mobile_px`. Without them, the navbar reserves the space it takes on screen: its own size plus its gap to the edge of the screen, with the same gap left towards your cards. The padding follows the navbar when you move it with `desktop.position`, switch between floating and docked, or show and hide labels.
+
+Set a number only to override this, for example to leave extra room. A fixed number is not adjusted when the navbar moves or changes size.
 
 ### Multiple navbars on the same view
 
@@ -38,7 +44,5 @@ layout:
   reflect_child_state: true
   auto_padding:
     enabled: true
-    desktop_px: 100
-    mobile_px: 100
     media_player_px: 100
 ``` 
